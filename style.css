@@ -1,0 +1,3168 @@
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* BODY */
+body{
+    background:#ffd400;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+.header{
+    width:100%;
+    height:90px;
+    background:#ffd400;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:60px;
+
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:999;
+
+    padding:0 5%;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+
+    transition:0.4s;
+}
+
+/* LOGO */
+.logo img{
+    width:120px;
+    display:block;
+}
+
+/* =========================
+   MODERN NAVBAR
+========================= */
+
+.nav{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+/* LINK */
+.nav a{
+    position:relative;
+
+    text-decoration:none;
+
+    color:#d60000;
+
+    font-size:14px;
+    font-weight:800;
+
+    text-transform:uppercase;
+    letter-spacing:1px;
+
+    padding:
+    12px 20px;
+
+    border-radius:50px;
+
+    transition:
+    all 0.35s ease;
+
+    overflow:hidden;
+}
+
+/* HOVER */
+.nav a:hover{
+    color:#fff;
+
+    background:#d60000;
+
+    transform:
+    translateY(-3px);
+
+    box-shadow:
+    0 10px 20px rgba(214,0,0,0.25);
+}
+
+/* ACTIVE */
+.nav a.active{
+    background:#d60000;
+
+    color:#fff;
+
+    box-shadow:
+    0 10px 20px rgba(214,0,0,0.3);
+}
+
+/* EFFECT */
+.nav a::before{
+    content:'';
+
+    position:absolute;
+
+    top:0;
+    left:-100%;
+
+    width:100%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+
+    transition:0.6s;
+}
+
+/* HOVER EFFECT */
+.nav a:hover::before{
+    left:100%;
+}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    font-size:28px;
+    color:#d60000;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .header{
+        justify-content:space-between;
+        height:80px;
+    }
+
+    .hamburger{
+        display:block;
+    }
+
+    .nav{
+    position:absolute;
+
+    top:80px;
+    left:0;
+
+    width:100%;
+
+    background:
+    rgba(255,212,0,0.97);
+
+    backdrop-filter:blur(12px);
+
+    flex-direction:column;
+
+    gap:15px;
+
+    padding:25px;
+
+    display:none;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* ACTIVE */
+.nav.active{
+    display:flex;
+}
+
+    .logo img{
+        width:100px;
+    }
+
+}
+
+/* HEADER HIDE */
+.header.hide{
+    transform:translateY(-100%);
+}
+
+/* =========================
+   FAVORITE MENU
+========================= */
+
+.favorite-menu{
+    width:100%;
+    padding:90px 5%;
+    background:#ffd400;
+    position:relative;
+}
+
+/* CONTAINER */
+.favorite-container{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(350px,1fr));
+
+    gap:50px;
+
+    align-items:center;
+}
+
+/* ITEM */
+.favorite-item{
+    text-align:center;
+}
+
+/* IMAGE */
+.favorite-item img{
+    width:100%;
+    height:520px;
+
+    object-fit:cover;
+
+    border-radius:22px;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* HOVER */
+.favorite-item:hover img{
+    transform:translateY(-10px);
+}
+
+/* BUTTON */
+.favorite-item a{
+    display:inline-block;
+
+    margin-top:18px;
+
+    background:#c53b2d;
+    color:#fff;
+
+    padding:15px 35px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-size:20px;
+    font-weight:700;
+
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(197,59,45,0.3);
+}
+
+/* HOVER BUTTON */
+.favorite-item a:hover{
+    background:#111;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .favorite-menu{
+        padding:70px 15px;
+    }
+
+    .favorite-container{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .favorite-item img{
+        height:auto;
+    }
+
+    .favorite-item a{
+        width:100%;
+        font-size:17px;
+    }
+
+}
+
+.favorite-item img{
+    background:#fff;
+}
+
+/* HERO */
+.hero{
+    width:100%;
+    min-height:130vh;
+
+    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+
+    padding:
+    140px 6% 100px;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+.overlay{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.65);
+
+    top:0;
+    left:0;
+}
+
+/* CONTENT */
+.hero-content{
+    width:100%;
+
+    position:relative;
+    z-index:2;
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    gap:60px;
+
+    flex-wrap:wrap;
+}
+
+/* TEXT */
+.hero-text{
+    flex:1;
+    min-width:300px;
+}
+
+/* SUBTITLE */
+.hero-text h2{
+    color:#ff0000;
+
+    font-size:70px;
+    font-weight:900;
+
+    line-height:1.1;
+
+    margin-bottom:10px;
+}
+
+/* TITLE */
+.hero-text h1{
+    color:#fff;
+
+    font-size:55px;
+    font-weight:800;
+
+    line-height:1.3;
+
+    margin-bottom:25px;
+}
+
+/* DESCRIPTION */
+.hero-text p{
+    color:#fff;
+
+    line-height:1.9;
+
+    margin-bottom:30px;
+
+    max-width:550px;
+
+    font-size:17px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+
+    background:#ff0000;
+    color:#fff;
+
+    padding:15px 38px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-weight:700;
+    font-size:16px;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 10px 20px rgba(255,0,0,0.3);
+}
+
+/* HOVER */
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* HERO IMAGE */
+.hero-image{
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-width:300px;
+}
+
+/* IMAGE */
+.hero-image img{
+    width:100%;
+    max-width:420px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:991px){
+
+    .hero{
+        padding:
+        130px 30px 80px;
+    }
+
+    .hero-content{
+        gap:40px;
+    }
+
+    .hero-text h2{
+        font-size:50px;
+    }
+
+    .hero-text h1{
+        font-size:38px;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .hero{
+        min-height:auto;
+
+        padding:
+        120px 20px 70px;
+    }
+
+    .hero-content{
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:35px;
+    }
+
+    .hero-text{
+        min-width:100%;
+    }
+
+    .hero-text h2{
+        font-size:38px;
+    }
+
+    .hero-text h1{
+        font-size:28px;
+
+        line-height:1.5;
+    }
+
+    .hero-text p{
+        font-size:15px;
+
+        max-width:100%;
+
+        line-height:1.8;
+    }
+
+    .btn{
+        width:100%;
+
+        text-align:center;
+
+        padding:15px 20px;
+    }
+
+    .hero-image{
+        min-width:100%;
+    }
+
+    .hero-image img{
+        width:100%;
+        max-width:320px;
+    }
+
+}
+
+/* LOGO */
+.logo a{
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+}
+
+/* GAMBAR LOGO */
+.logo img{
+    width:120px;
+    transition:0.3s;
+}
+
+/* HOVER LOGO */
+.logo img:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+   PROMO
+========================= */
+
+.promo{
+    width:100%;
+    padding:100px 5%;
+    background:#ffd400;
+}
+
+/* TITLE */
+.promo h2{
+    text-align:center;
+
+    font-size:70px;
+    font-weight:900;
+
+    color:#d60000;
+
+    margin-bottom:60px;
+}
+
+/* CONTAINER */
+.promo-container{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(350px,1fr));
+
+    gap:40px;
+}
+
+/* ITEM */
+.promo-item{
+    text-align:center;
+}
+
+/* IMAGE */
+.promo-item img{
+    width:100%;
+    height:500px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    transition:0.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* HOVER */
+.promo-item:hover img{
+    transform:translateY(-10px);
+}
+
+/* BUTTON */
+.promo-item a{
+    display:inline-block;
+
+    margin-top:20px;
+
+    background:#c53b2d;
+    color:#fff;
+
+    padding:15px 35px;
+
+    border-radius:8px;
+
+    text-decoration:none;
+
+    font-size:20px;
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+/* HOVER BUTTON */
+.promo-item a:hover{
+    background:#111;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .promo h2{
+        font-size:45px;
+    }
+
+    .promo-item img{
+        height:auto;
+    }
+
+    .promo-item a{
+        width:100%;
+        font-size:18px;
+    }
+
+}
+
+/* =========================
+   MENU SECTION
+========================= */
+
+.menu-section{
+    width:100%;
+    padding:100px 6%;
+    background:#f3f3f3;
+    position:relative;
+}
+
+/* TITLE */
+.menu-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.menu-title h2{
+    font-size:70px;
+    font-weight:900;
+    color:#df1111;
+}
+
+/* WRAPPER */
+.menu-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* COLUMN */
+.menu-column{
+    display:flex;
+    flex-direction:column;
+    gap:35px;
+}
+
+/* ITEM */
+.menu-item{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+
+    padding-bottom:20px;
+
+    border-bottom:
+    2px dotted rgba(0,0,0,0.15);
+
+    transition:0.3s;
+}
+
+/* HOVER */
+.menu-item:hover{
+    transform:translateX(8px);
+}
+
+/* IMAGE */
+.menu-item img{
+    width:125px;
+    height:125px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* CONTENT */
+.menu-content{
+    flex:1;
+}
+
+/* TITLE */
+.menu-content h3{
+    font-size:24px;
+    color:#13233f;
+    margin-bottom:15px;
+}
+
+/* DESC */
+.menu-content p{
+    color:#666;
+    line-height:1.7;
+    font-size:17px;
+}
+
+/* PRICE */
+.menu-price{
+    font-size:22px;
+    font-weight:700;
+    color:#c48a00;
+
+    white-space:nowrap;
+
+    margin-top:90px;
+}
+
+/* =========================
+   MOBILE MENU STYLE
+========================= */
+
+@media(max-width:768px){
+
+    .menu-section{
+        padding:70px 15px;
+    }
+
+    .menu-wrapper{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .menu-column{
+        gap:0;
+    }
+
+    /* CARD MENU */
+    .menu-item{
+        background:#fff;
+
+        border-radius:18px;
+
+        padding:12px;
+
+        margin-bottom:15px;
+
+        display:flex;
+        flex-direction:row;
+        align-items:flex-start;
+
+        gap:12px;
+
+        box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+        border:none;
+    }
+
+    /* IMAGE */
+    .menu-item img{
+        width:85px;
+        height:85px;
+
+        border-radius:12px;
+
+        object-fit:cover;
+
+        flex-shrink:0;
+    }
+
+    /* CONTENT */
+    .menu-content{
+        flex:1;
+    }
+
+    /* TITLE */
+    .menu-content h3{
+        font-size:15px;
+        line-height:1.5;
+        margin-bottom:8px;
+    }
+
+    /* DESC */
+    .menu-content p{
+        font-size:11px;
+        line-height:1.6;
+        color:#666;
+    }
+
+    /* PRICE */
+    .menu-price{
+        margin-top:8px;
+
+        font-size:14px;
+        font-weight:700;
+
+        color:#c48a00;
+    }
+
+    /* TITLE SECTION */
+    .menu-title h2{
+        font-size:42px;
+    }
+
+}
+
+/* IMAGE FIX */
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* SECTION */
+section{
+    position:relative;
+    overflow:hidden;
+}
+
+/* =========================
+   FOOTER AGJ
+========================= */
+
+.footer-agj{
+    width:100%;
+    background:#ffd400;
+
+    padding:80px 8% 40px;
+
+    position:relative;
+}
+
+/* CONTAINER */
+.footer-container{
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:
+    1.2fr 1fr 1fr;
+
+    gap:120px;
+
+    align-items:start;
+}
+
+/* LOGO */
+.footer-logo{
+    display:flex;
+    align-items:flex-start;
+}
+
+.footer-logo img{
+    width:230px;
+}
+
+/* MENU */
+.footer-menu{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+/* LINK */
+.footer-menu a{
+    text-decoration:none;
+
+    color:#555;
+
+    font-size:18px;
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+/* HOVER */
+.footer-menu a:hover{
+    color:#d60000;
+    transform:translateX(5px);
+}
+
+/* COPYRIGHT */
+.copyright{
+    width:100%;
+
+    margin-top:60px;
+
+    text-align:center;
+
+    color:#fff;
+
+    font-size:18px;
+    font-weight:500;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .footer-agj{
+        padding:60px 20px 30px;
+    }
+
+    .footer-container{
+        grid-template-columns:1fr;
+
+        gap:45px;
+
+        text-align:center;
+    }
+
+    .footer-logo{
+        justify-content:center;
+    }
+
+    .footer-logo img{
+        width:180px;
+    }
+
+    .footer-menu{
+        align-items:center;
+    }
+
+    .footer-menu a{
+        font-size:17px;
+    }
+
+    .copyright{
+        margin-top:40px;
+        font-size:15px;
+    }
+
+}
+
+/* GLOBAL FIX */
+body{
+    overflow-x:hidden;
+}
+
+/* BUTTON */
+a{
+    transition:0.3s;
+}
+
+/* HOVER IMAGE */
+img{
+    transition:0.4s;
+}
+
+/* =========================
+   MENU PAGE
+========================= */
+
+.menu-hero{
+    width:100%;
+    height:500px;
+
+    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+.menu-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.65);
+
+    top:0;
+    left:0;
+}
+
+/* CONTENT */
+.menu-hero-content{
+    position:relative;
+    z-index:2;
+
+    text-align:center;
+}
+
+.menu-hero-content h1{
+    color:#ff1b1b;
+
+    font-size:55px;
+    font-weight:900;
+}
+
+/* WAVE */
+.wave-menu{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+
+    width:100%;
+    height:160px;
+
+    background:#ffd400;
+
+    border-radius:
+    100% 100% 0 0;
+}
+
+/* SECTION */
+.menu-page{
+    width:100%;
+    padding:70px 6% 100px;
+
+    background:#ffd400;
+}
+
+/* TITLE */
+.menu-page-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.menu-page-title h2{
+    font-size:70px;
+    font-weight:900;
+
+    color:#df1111;
+}
+
+/* WRAPPER */
+.menu-page-wrapper{
+    width:100%;
+    max-width:1200px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:25px;
+}
+
+/* CARD */
+.menu-card{
+    background:#f5f5f5;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* HOVER */
+.menu-card:hover{
+    transform:
+    translateY(-10px)
+    scale(1.02);
+
+    box-shadow:
+    0 25px 45px rgba(0,0,0,0.18);
+}
+
+
+
+/* IMAGE */
+.menu-card img{
+    width:100%;
+    height:320px;
+
+    object-fit:cover;
+}
+
+/* CONTENT */
+.menu-card-content{
+    padding:20px;
+}
+
+/* TITLE */
+.menu-card-content h3{
+    font-size:20px;
+    color:#111;
+
+    margin-bottom:15px;
+}
+
+/* DESC */
+.menu-card-content p{
+    font-size:14px;
+    color:#666;
+
+    line-height:1.7;
+
+    margin-bottom:20px;
+}
+
+/* PRICE */
+.menu-card-content span{
+    color:#0066cc;
+
+    font-size:22px;
+    font-weight:800;
+}
+
+@media(max-width:768px){
+
+    .menu-page-wrapper{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* =========================
+   OUTLET PAGE
+========================= */
+
+.outlet-hero{
+    width:100%;
+    height:450px;
+
+    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+.outlet-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.65);
+
+    top:0;
+    left:0;
+}
+
+/* CONTENT */
+.outlet-hero-content{
+    position:relative;
+    z-index:2;
+
+    text-align:center;
+}
+
+.outlet-hero-content h1{
+    color:#ff1b1b;
+
+    font-size:65px;
+    font-weight:900;
+
+    margin-bottom:20px;
+}
+
+.outlet-hero-content p{
+    color:#fff;
+    font-size:20px;
+}
+
+/* WAVE */
+.wave-outlet{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+
+    width:100%;
+    height:140px;
+
+    background:#ffd400;
+
+    border-radius:
+    100% 100% 0 0;
+}
+
+/* SECTION */
+.outlet-page{
+    width:100%;
+    padding:80px 6% 100px;
+
+    background:#ffd400;
+}
+
+/* TITLE */
+.outlet-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.outlet-title h2{
+    font-size:60px;
+    font-weight:900;
+
+    color:#df1111;
+}
+
+/* WRAPPER */
+.outlet-wrapper{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+
+    gap:35px;
+}
+
+/* CARD */
+.outlet-card{
+    background:#fff;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* HOVER */
+.outlet-card:hover{
+    transform:translateY(-10px);
+}
+
+/* IMAGE */
+.outlet-card img{
+    width:100%;
+    height:260px;
+
+    object-fit:cover;
+}
+
+/* CONTENT */
+.outlet-content{
+    padding:25px;
+}
+
+/* TITLE */
+.outlet-content h3{
+    font-size:28px;
+    color:#111;
+
+    margin-bottom:15px;
+}
+
+/* DESC */
+.outlet-content p{
+    color:#666;
+    line-height:1.7;
+
+    margin-bottom:20px;
+}
+
+/* INFO */
+.outlet-info{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    margin-bottom:25px;
+}
+
+.outlet-info span{
+    color:#444;
+    font-size:15px;
+}
+
+.outlet-info i{
+    color:#df1111;
+    margin-right:8px;
+}
+
+/* BUTTON */
+.outlet-content a{
+    display:inline-block;
+
+    background:#c53b2d;
+    color:#fff;
+
+    padding:13px 28px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+/* HOVER BUTTON */
+.outlet-content a:hover{
+    background:#111;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .outlet-hero{
+        height:350px;
+    }
+
+    .outlet-hero-content h1{
+        font-size:42px;
+    }
+
+    .outlet-hero-content p{
+        font-size:16px;
+    }
+
+    .wave-outlet{
+        height:80px;
+    }
+
+    .outlet-title h2{
+        font-size:42px;
+    }
+
+}
+
+/* =========================
+   PROFILE PAGE
+========================= */
+
+.profile-hero{
+    width:100%;
+    height:450px;
+
+    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+.profile-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.7);
+
+    top:0;
+    left:0;
+}
+
+/* CONTENT */
+.profile-hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.profile-hero-content h1{
+    color:#ff1b1b;
+
+    font-size:55px;
+    font-weight:900;
+}
+
+/* WAVE */
+.wave-profile{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+
+    width:100%;
+    height:150px;
+
+    background:#ffd400;
+
+    border-radius:
+    100% 100% 0 0;
+}
+
+/* SECTION */
+.profile-section{
+    width:100%;
+    padding:80px 6% 100px;
+
+    background:#ffd400;
+}
+
+/* TITLE */
+.profile-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.profile-title h2{
+    font-size:65px;
+    font-weight:900;
+
+    color:#df1111;
+}
+
+/* WRAPPER */
+.profile-wrapper{
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:30px;
+}
+
+/* BOX */
+.profile-box{
+    padding:35px;
+
+    border-radius:10px;
+
+    color:#fff;
+
+    line-height:2;
+
+    font-size:18px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* DARK */
+.profile-box.dark{
+    background:#222;
+}
+
+/* RED */
+.profile-box.red{
+    background:#c53b2d;
+}
+
+/* LIST */
+.profile-box ul{
+    padding-left:20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .profile-hero{
+        height:350px;
+    }
+
+    .profile-hero-content h1{
+        font-size:35px;
+        text-align:center;
+    }
+
+    .wave-profile{
+        height:80px;
+    }
+
+    .profile-title h2{
+        font-size:45px;
+    }
+
+    .profile-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .profile-box{
+        font-size:15px;
+        line-height:1.9;
+        padding:25px;
+    }
+
+}
+
+/* =========================
+   PROMO PAGE
+========================= */
+
+.promo-hero{
+    width:100%;
+    height:450px;
+
+    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+.promo-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.7);
+
+    top:0;
+    left:0;
+}
+
+/* CONTENT */
+.promo-hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.promo-hero-content h1{
+    color:#ff1b1b;
+
+    font-size:55px;
+    font-weight:900;
+}
+
+/* WAVE */
+.wave-promo{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+
+    width:100%;
+    height:150px;
+
+    background:#ffd400;
+
+    border-radius:
+    100% 100% 0 0;
+}
+
+/* SECTION */
+.promo-page{
+    width:100%;
+    padding:70px 5% 100px;
+
+    background:#ffd400;
+}
+
+/* TITLE */
+.promo-page-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.promo-page-title h2{
+    font-size:65px;
+    font-weight:900;
+
+    color:#df1111;
+}
+
+/* WRAPPER */
+.promo-page-wrapper{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+    align-items:start;
+}
+
+/* CARD */
+.promo-card{
+    text-align:center;
+}
+
+/* IMAGE */
+.promo-card img{
+    width:100%;
+    height:320px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* HOVER */
+.promo-card:hover img{
+    transform:translateY(-10px);
+}
+
+/* BUTTON */
+.promo-card a{
+    display:inline-block;
+
+    margin-top:18px;
+
+    background:#c53b2d;
+    color:#fff;
+
+    padding:13px 28px;
+
+    border-radius:8px;
+
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+/* HOVER BUTTON */
+.promo-card a:hover{
+    background:#111;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .promo-hero{
+        height:350px;
+    }
+
+    .promo-hero-content h1{
+        font-size:35px;
+        text-align:center;
+    }
+
+    .wave-promo{
+        height:80px;
+    }
+
+    .promo-page-title h2{
+        font-size:45px;
+    }
+
+    .promo-page-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .promo-card img{
+        height:auto;
+    }
+
+    .promo-card a{
+        width:100%;
+    }
+
+}
+
+/* =========================
+   KEMITRAAN PAGE
+========================= */
+
+.mitra-hero{
+    width:100%;
+    height:450px;
+
+    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+.mitra-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.7);
+
+    top:0;
+    left:0;
+}
+
+/* CONTENT */
+.mitra-hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.mitra-hero-content h1{
+    color:#ff1b1b;
+
+    font-size:55px;
+    font-weight:900;
+}
+
+/* WAVE */
+.wave-mitra{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+
+    width:100%;
+    height:150px;
+
+    background:#ffd400;
+
+    border-radius:
+    100% 100% 0 0;
+}
+
+/* SECTION */
+.mitra-section{
+    width:100%;
+    padding:80px 6% 100px;
+
+    background:#ffd400;
+}
+
+/* TITLE */
+.mitra-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.mitra-title h2{
+    font-size:65px;
+    font-weight:900;
+
+    color:#df1111;
+}
+
+.mitra-wrapper{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:40px;
+
+    align-items:center;
+}
+
+/* IMAGE */
+.mitra-image{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+.mitra-image img{
+    width:100%;
+    max-width:900px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* CONTENT */
+.mitra-content{
+    width:100%;
+    max-width:900px;
+}
+
+/* TITLE */
+.mitra-content h3{
+    font-size:40px;
+    color:#d60000;
+
+    margin-bottom:25px;
+}
+
+/* TEXT */
+.mitra-content p{
+    color:#555;
+
+    line-height:1.9;
+
+    margin-bottom:20px;
+
+    font-size:17px;
+}
+
+/* LIST */
+.mitra-list{
+    margin-top:30px;
+    margin-bottom:35px;
+}
+
+/* ITEM */
+.mitra-item{
+    margin-bottom:15px;
+
+    font-size:17px;
+    font-weight:600;
+
+    color:#333;
+}
+
+/* ICON */
+.mitra-item i{
+    color:#d60000;
+    margin-right:10px;
+}
+
+
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .mitra-hero{
+        height:350px;
+    }
+
+    .mitra-hero-content h1{
+        font-size:35px;
+        text-align:center;
+    }
+
+    .wave-mitra{
+        height:80px;
+    }
+
+    .mitra-title h2{
+        font-size:45px;
+    }
+
+    .mitra-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .mitra-content{
+        padding:25px;
+    }
+
+    .mitra-content h3{
+        font-size:30px;
+    }
+
+    .mitra-content p{
+        font-size:15px;
+    }
+
+}
+
+/* =========================
+   KARIR PAGE
+========================= */
+
+.karir-hero{
+    width:100%;
+    height:450px;
+
+    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
+    background-size:cover;
+    background-position:center;
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+.karir-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.7);
+
+    top:0;
+    left:0;
+}
+
+/* CONTENT */
+.karir-hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.karir-hero-content h1{
+    color:#ff1b1b;
+
+    font-size:55px;
+    font-weight:900;
+}
+
+/* WAVE */
+.wave-karir{
+    position:absolute;
+    bottom:-1px;
+    left:0;
+
+    width:100%;
+    height:150px;
+
+    background:#ffd400;
+
+    border-radius:
+    100% 100% 0 0;
+}
+
+/* SECTION */
+.karir-section{
+    width:100%;
+    padding:80px 6% 100px;
+
+    background:#ffd400;
+}
+
+/* TITLE */
+.karir-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.karir-title h2{
+    font-size:65px;
+    font-weight:900;
+
+    color:#df1111;
+}
+
+/* WRAPPER */
+.karir-wrapper{
+    display:grid;
+
+    grid-template-columns:
+    250px 1fr;
+
+    gap:40px;
+
+    align-items:start;
+}
+
+/* CHARACTER */
+.karir-character{
+    display:flex;
+    justify-content:center;
+}
+
+.karir-character img{
+    width:170px;
+}
+
+/* BOX */
+.karir-box{
+    background:#f3f3f3;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* HEADER */
+.karir-box-header{
+    padding:25px 30px;
+
+    background:#fff;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    border-bottom:
+    1px solid rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+.karir-box-header h3{
+    font-size:28px;
+    color:#333;
+
+    margin-bottom:10px;
+}
+
+/* DATE */
+.karir-date{
+    color:#777;
+    font-size:15px;
+}
+
+/* STATUS */
+.karir-date span{
+    background:#27c46b;
+    color:#fff;
+
+    padding:4px 10px;
+
+    border-radius:5px;
+
+    margin-left:10px;
+
+    font-size:12px;
+    font-weight:700;
+}
+
+/* ICON */
+.karir-box-header i{
+    font-size:28px;
+    color:#777;
+}
+
+/* BODY */
+.karir-body{
+    padding:35px;
+}
+
+/* TEXT */
+.karir-body p{
+    color:#555;
+
+    line-height:2;
+
+    font-size:17px;
+}
+
+/* GIFT */
+.gift{
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+/* LIST */
+.karir-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+
+    margin-bottom:35px;
+}
+
+/* ITEM */
+.karir-item{
+    font-size:16px;
+    color:#444;
+
+    line-height:1.8;
+}
+
+/* BUTTON */
+.karir-btn{
+    display:inline-block;
+
+    background:#c53b2d;
+    color:#fff;
+
+    padding:15px 35px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-size:18px;
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+/* HOVER */
+.karir-btn:hover{
+    background:#111;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .karir-hero{
+        height:350px;
+    }
+
+    .karir-hero-content h1{
+        font-size:35px;
+        text-align:center;
+    }
+
+    .wave-karir{
+        height:80px;
+    }
+
+    .karir-title h2{
+        font-size:45px;
+    }
+
+    .karir-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .karir-character img{
+        width:120px;
+    }
+
+    .karir-box-header{
+        padding:20px;
+    }
+
+    .karir-box-header h3{
+        font-size:20px;
+    }
+
+    .karir-body{
+        padding:25px;
+    }
+
+    .karir-body p,
+    .karir-item{
+        font-size:14px;
+    }
+
+}
+
+.menu-card a{
+    text-decoration:none;
+    color:inherit;
+    display:block;
+}
+
+/* =========================
+   EXTRA MENU
+========================= */
+
+.extra-menu{
+    width:100%;
+    padding:90px 6%;
+
+    background:#f3f3f3;
+}
+
+/* WRAPPER */
+.extra-menu-wrapper{
+    max-width:1400px;
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:70px;
+}
+
+/* COLUMN */
+.extra-column h2{
+    color:#df1111;
+
+    font-size:42px;
+    font-weight:900;
+
+    margin-bottom:50px;
+
+    text-align:center;
+}
+
+/* ITEM */
+.extra-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:20px;
+
+    padding:18px 0;
+
+    border-bottom:
+    1px dotted rgba(0,0,0,0.2);
+}
+
+/* TEXT */
+.extra-item span{
+    font-size:20px;
+    font-weight:600;
+
+    color:#333;
+
+    line-height:1.5;
+}
+
+/* PRICE */
+.extra-item b{
+    color:#333;
+
+    font-size:20px;
+    white-space:nowrap;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .extra-menu{
+        padding:70px 20px;
+    }
+
+    .extra-menu-wrapper{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .extra-column h2{
+        font-size:28px;
+        margin-bottom:30px;
+    }
+
+    .extra-item span{
+        font-size:16px;
+    }
+
+    .extra-item b{
+        font-size:16px;
+    }
+
+}
+
+/* =========================
+   DRINK MENU
+========================= */
+
+.drink-menu{
+    width:100%;
+    padding:90px 6%;
+
+    background:#f3f3f3;
+}
+
+/* TITLE */
+.drink-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.drink-title h2{
+    color:#df1111;
+
+    font-size:50px;
+    font-weight:900;
+}
+
+/* WRAPPER */
+.drink-wrapper{
+    max-width:1100px;
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:35px;
+}
+
+/* COLUMN */
+.drink-column{
+    display:flex;
+    flex-direction:column;
+}
+
+/* ITEM */
+.drink-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:20px;
+
+    padding:18px 0;
+
+    border-bottom:
+    1px dotted rgba(0,0,0,0.2);
+}
+
+/* TEXT */
+.drink-item span{
+    font-size:20px;
+    font-weight:600;
+
+    color:#333;
+
+    line-height:1.5;
+}
+
+/* PRICE */
+.drink-item b{
+    font-size:20px;
+    color:#333;
+
+    white-space:nowrap;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .drink-menu{
+        padding:70px 20px;
+    }
+
+    .drink-title h2{
+        font-size:35px;
+    }
+
+    .drink-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .drink-item span{
+        font-size:16px;
+    }
+
+    .drink-item b{
+        font-size:16px;
+    }
+
+}
+
+/* =========================
+   OUTLET PAGE
+========================= */
+
+.outlet-page{
+    width:100%;
+    padding:80px 6% 100px;
+
+    background:#ffd400;
+}
+
+/* TITLE */
+.outlet-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.outlet-title h2{
+    font-size:60px;
+    font-weight:900;
+
+    color:#df1111;
+}
+
+/* CITY */
+.outlet-city{
+    margin-bottom:60px;
+}
+
+/* CITY TITLE */
+.outlet-city h3{
+    font-size:32px;
+    color:#003c8f;
+
+    margin-bottom:10px;
+}
+
+/* LINE */
+.outlet-line{
+    width:100%;
+    height:4px;
+
+    background:#0066cc;
+
+    margin-bottom:25px;
+}
+
+/* GRID */
+.outlet-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:25px;
+}
+
+/* FULL */
+.outlet-grid.full{
+    grid-template-columns:1fr;
+}
+
+/* BOX */
+.outlet-box{
+    background:#f5f5f5;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.12);
+
+    transition:0.3s;
+}
+
+/* HOVER */
+.outlet-box:hover{
+    transform:translateY(-5px);
+}
+
+/* TITLE */
+.outlet-box h4{
+    font-size:24px;
+    color:#444;
+
+    margin-bottom:15px;
+}
+
+/* ADDRESS */
+.outlet-box p{
+    color:#666;
+
+    line-height:1.8;
+
+    font-size:16px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .outlet-page{
+        padding:70px 20px;
+    }
+
+    .outlet-title h2{
+        font-size:36px;
+    }
+
+    .outlet-city h3{
+        font-size:24px;
+    }
+
+    .outlet-grid{
+        grid-template-columns:1fr;
+    }
+
+    .outlet-box h4{
+        font-size:20px;
+    }
+
+    .outlet-box p{
+        font-size:14px;
+    }
+
+}
+
+/* =========================
+   MAP SECTION
+========================= */
+
+.map-section{
+    width:100%;
+    padding:80px 5%;
+
+    background:#f3f3f3;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+/* CONTAINER */
+.map-container{
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* IMAGE */
+.map-container img{
+    width:100%;
+    max-width:1200px;
+
+    object-fit:contain;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .map-section{
+        padding:50px 20px;
+    }
+
+    .map-container img{
+        max-width:100%;
+    }
+
+}
+
+/* =========================
+   ALASAN AGJ
+========================= */
+
+.mitra-reason{
+    width:100%;
+
+    margin-top:60px;
+
+    display:flex;
+    justify-content:center;
+}
+
+/* IMAGE */
+.mitra-reason img{
+    width:100%;
+    max-width:900px;
+
+    border-radius:10px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .mitra-reason{
+        margin-top:40px;
+    }
+
+    .mitra-reason img{
+        max-width:100%;
+    }
+
+}
+
+/* DETAIL LIST */
+.karir-detail-list{
+    margin-top:15px;
+    margin-bottom:30px;
+
+    padding-left:20px;
+
+    color:#555;
+
+    line-height:2;
+}
+
+/* TITLE KECIL */
+.karir-body h4{
+    font-size:24px;
+
+    color:#222;
+
+    margin-bottom:15px;
+    margin-top:20px;
+}
+
+/* BUTTON */
+.karir-btn{
+    display:inline-block;
+
+    background:#d60000;
+    color:#fff;
+
+    padding:15px 35px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    font-size:17px;
+    font-weight:700;
+
+    transition:0.3s;
+}
+
+/* HOVER */
+.karir-btn:hover{
+    background:#111;
+    transform:translateY(-5px);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .karir-body h4{
+        font-size:18px;
+    }
+
+    .karir-detail-list{
+        font-size:14px;
+    }
+
+}
+
+/* HEADER CLICK */
+.karir-box-header{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* HOVER */
+.karir-box-header:hover{
+    background:#f7f7f7;
+}
+
+/* ICON */
+.karir-box-header i{
+    transition:0.3s;
+}
+
+/* =========================
+   WHATSAPP FLOAT
+========================= */
+
+.wa-float{
+    position:fixed;
+
+    width:65px;
+    height:65px;
+
+    bottom:25px;
+    right:25px;
+
+    background:#25D366;
+    color:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:38px;
+
+    text-decoration:none;
+
+    z-index:9999;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.25);
+
+    transition:0.3s;
+}
+
+/* HOVER */
+.wa-float:hover{
+    transform:scale(1.1) translateY(-5px);
+
+    background:#1ebe5d;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .wa-float{
+        width:58px;
+        height:58px;
+
+        font-size:34px;
+
+        bottom:20px;
+        right:20px;
+    }
+
+}
+
+/* =========================
+   SUPER SMOOTH WEBSITE
+========================= */
+
+/* SMOOTH SCROLL */
+html{
+    scroll-behavior:smooth;
+}
+
+/* ANIMATION GLOBAL */
+*{
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* BODY */
+body{
+    animation:fadeBody 0.8s ease;
+}
+
+/* FADE BODY */
+@keyframes fadeBody{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* SECTION ANIMATION */
+section{
+    position:relative;
+    overflow:hidden;
+}
+
+/* FADE UP */
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* BUTTON */
+button,
+a{
+    transition:
+    all 0.35s ease;
+}
+
+/* IMAGE */
+img{
+    transition:
+    transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+/* CARD EFFECT */
+.menu-card,
+.promo-card,
+.outlet-box,
+.outlet-card,
+.profile-box,
+.karir-box,
+.favorite-item img{
+    transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* HOVER CARD */
+.menu-card:hover,
+.promo-card:hover,
+.outlet-box:hover,
+.outlet-card:hover,
+.profile-box:hover,
+.karir-box:hover{
+    transform:
+    translateY(-10px);
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* BUTTON EFFECT */
+.btn:hover,
+.mitra-btn:hover,
+.karir-btn:hover,
+.promo-card a:hover,
+.outlet-content a:hover{
+    transform:
+    translateY(-5px) scale(1.03);
+}
+
+/* NAV EFFECT */
+.nav a{
+    transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* NAV HOVER */
+.nav a:hover{
+    transform:translateY(-3px);
+}
+
+/* HEADER */
+.header{
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+}
+
+/* HERO TEXT */
+.hero-text h1,
+.hero-text h2,
+.menu-hero-content h1,
+.profile-hero-content h1,
+.promo-hero-content h1,
+.outlet-hero-content h1,
+.karir-hero-content h1{
+    animation:
+    zoomText 1s ease;
+}
+
+/* ZOOM */
+@keyframes zoomText{
+
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+
+/* FLOATING IMAGE */
+.hero-image img{
+    animation:
+    floating 4s ease-in-out infinite;
+}
+
+@keyframes floating{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#f3f3f3;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#d60000;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#111;
+}
+
+/* =========================
+   INFO KEMITRAAN
+========================= */
+
+.info-kemitraan{
+    width:100%;
+    padding:90px 6%;
+    background:#ffd400;
+}
+
+/* CONTAINER */
+.info-container{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* TITLE */
+.info-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.info-title h2{
+    display:inline-block;
+
+    background:#df1111;
+    color:#fff;
+
+    padding:18px 60px;
+
+    border-radius:100px;
+
+    font-size:45px;
+    font-weight:900;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* WRAPPER */
+.info-wrapper{
+    display:grid;
+
+    grid-template-columns:
+    400px 1fr;
+
+    gap:50px;
+
+    align-items:center;
+
+    background:#f7d325;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* IMAGE */
+.info-image{
+    text-align:center;
+}
+
+.info-image img{
+    width:100%;
+    border-radius:20px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.15);
+}
+
+.info-image h3{
+    margin-top:25px;
+
+    color:#fff;
+
+    font-size:28px;
+    font-weight:800;
+
+    line-height:1.5;
+
+    text-shadow:
+    0 3px 10px rgba(0,0,0,0.2);
+}
+
+.info-image span{
+    display:block;
+
+    margin-top:12px;
+
+    color:#fff;
+
+    font-size:18px;
+    font-weight:600;
+}
+
+/* CONTENT */
+.info-content p{
+    color:#222;
+
+    font-size:28px;
+    font-weight:700;
+
+    line-height:1.7;
+
+    margin-bottom:25px;
+}
+
+.info-content h4{
+    font-size:30px;
+    color:#111;
+
+    margin-bottom:18px;
+}
+
+/* SOCIAL */
+.info-social{
+    margin-top:35px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:20px;
+}
+
+/* ITEM */
+.social-item{
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+
+    font-size:26px;
+    font-weight:700;
+
+    color:#111;
+}
+
+.social-item i{
+    width:60px;
+    height:60px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:#df1111;
+
+    font-size:28px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.12);
+}
+
+/* BUTTON */
+.info-btn{
+    display:inline-block;
+
+    margin-top:40px;
+
+    background:#df1111;
+    color:#fff;
+
+    padding:18px 40px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-size:22px;
+    font-weight:800;
+
+    transition:0.4s;
+
+    box-shadow:
+    0 10px 25px rgba(223,17,17,0.3);
+}
+
+/* HOVER */
+.info-btn:hover{
+    transform:translateY(-5px);
+
+    background:#111;
+}
+
+/* RESPONSIVE */
+@media(max-width:991px){
+
+    .info-wrapper{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .info-kemitraan{
+        padding:70px 20px;
+    }
+
+    .info-wrapper{
+        padding:30px;
+        gap:35px;
+    }
+
+    .info-title h2{
+        font-size:30px;
+        padding:15px 35px;
+    }
+
+    .info-image h3{
+        font-size:20px;
+    }
+
+    .info-content p{
+        font-size:18px;
+    }
+
+    .info-content h4{
+        font-size:20px;
+    }
+
+    .social-item{
+        font-size:18px;
+    }
+
+    .social-item i{
+        width:50px;
+        height:50px;
+        font-size:22px;
+    }
+
+    .info-btn{
+        width:100%;
+        text-align:center;
+        font-size:18px;
+    }
+
+}
+
+/* ACTIVE MENU PREMIUM */
+.nav a.active{
+    background:
+    linear-gradient(
+        135deg,
+        #ff1b1b,
+        #c40000
+    );
+
+    color:#fff;
+
+    border-radius:50px;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 10px 25px rgba(214,0,0,0.35);
+
+    position:relative;
+}
+
+/* GLOW */
+.nav a.active::after{
+    content:'';
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50px;
+
+    border:
+    1px solid rgba(255,255,255,0.3);
+}
