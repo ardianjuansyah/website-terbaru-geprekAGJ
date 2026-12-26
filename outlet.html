@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Outlet AGJ</title>
+    <title>Outlet AGJ - Ayam Geprek Juara</title>
+    <meta name="description" content="Daftar lengkap lokasi outlet Ayam Geprek Juara di berbagai kota dan provinsi di Indonesia lengkap dengan pencarian outlet dan arah Google Maps.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Outlet AGJ - Ayam Geprek Juara">
+    <meta property="og:description" content="Cari lokasi outlet Ayam Geprek Juara terdekat dan buka navigasi Google Maps langsung.">
+    <meta property="og:image" content="https://ayamgeprekjuara.com/wp-content/uploads/2024/10/logo-agj-new-removebg-preview.png">
+    <link rel="icon" type="image/png" href="https://ayamgeprekjuara.com/wp-content/uploads/2024/10/logo-agj-new-removebg-preview.png">
 
     <link rel="stylesheet" href="style.css">
-
-    <!-- ICON -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 </head>
 <body>
@@ -22,22 +24,22 @@
     <div class="logo">
 
         <a href="index.html">
-            <img src="https://ayamgeprekjuara.com/wp-content/uploads/2024/10/logo-agj-new-removebg-preview.png" alt="">
+            <img src="https://ayamgeprekjuara.com/wp-content/uploads/2024/10/logo-agj-new-removebg-preview.png" alt="Logo Ayam Geprek Juara" decoding="async">
         </a>
 
     </div>
 
     <!-- HAMBURGER -->
-    <div class="hamburger" id="hamburger">
-        <i class="fa-solid fa-bars"></i>
-    </div>
+    <button type="button" class="hamburger" id="hamburger" aria-label="Menu navigasi" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
 
     <!-- NAVBAR -->
     <nav class="nav" id="nav">
 
         <a href="menu.html">Menu</a>
         <a href="profil.html">Profile</a>
-        <a href="outlet.html "class="active">Outlet</a>
+        <a href="outlet.html" class="active">Outlet</a>
         <a href="promo.html">Promo</a>
         <a href="kemitraan.html">Kemitraan</a>
         <a href="karir.html">Karir</a>
@@ -53,11 +55,7 @@
 
     <div class="outlet-hero-content">
 
-        <h1>OUTLET AGJ</h1>
-
-        <p>
-            Temukan outlet Ayam Geprek Juara terdekat di kota Anda
-        </p>
+        <h1>ENAKNYA KEBANGETAN !!!</h1>
 
     </div>
 
@@ -66,7 +64,6 @@
 
 </section>
 
-<!-- OUTLET -->
 <!-- OUTLET PAGE -->
 <section class="outlet-page">
 
@@ -74,8 +71,34 @@
         <h2>DAFTAR OUTLET AYAM GEPREK JUARA</h2>
     </div>
 
+    <!-- SEARCH & FILTER -->
+    <div class="outlet-filter">
+        <div class="outlet-search-wrap">
+            <svg class="icon outlet-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="search" id="outlet-search" placeholder="Cari nama outlet, kota, atau alamat..." aria-label="Cari outlet">
+        </div>
+
+        <select id="outlet-province" aria-label="Filter provinsi">
+            <option value="">Semua Provinsi</option>
+            <option value="Banten">Banten</option>
+            <option value="Jakarta">Jakarta</option>
+            <option value="Jawa Barat">Jawa Barat</option>
+            <option value="Jawa Tengah">Jawa Tengah</option>
+            <option value="Jawa Timur">Jawa Timur</option>
+            <option value="Kalimantan Barat">Kalimantan Barat</option>
+            <option value="Kalimantan Timur">Kalimantan Timur</option>
+            <option value="Kepulauan Riau">Kepulauan Riau</option>
+            <option value="Lampung">Lampung</option>
+            <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+            <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+        </select>
+    </div>
+
+    <div class="outlet-count" id="outlet-count">Menampilkan 28 dari 28 outlet</div>
+    <div class="outlet-empty" id="outlet-empty">Outlet tidak ditemukan. Coba kata kunci atau provinsi lain.</div>
+
     <!-- BANTEN -->
-    <div class="outlet-city">
+    <div class="outlet-city" data-province="Banten">
 
         <h3>Banten</h3>
 
@@ -84,16 +107,19 @@
         <div class="outlet-grid full">
 
             <div class="outlet-box">
-
-                <h4>Cirendeu</h4>
-
-                <p>
-                    Jl. Raya Cirendeu No.17D, RW.3,
-                    Cirendeu, Kec. Ciputat Tim.,
-                    Kota Tangerang Selatan,
-                    Banten 15419
-                </p>
-
+                <div>
+                    <h4>Cirendeu</h4>
+                    <p>
+                        Jl. Raya Cirendeu No.17D, RW.3,
+                        Cirendeu, Kec. Ciputat Tim.,
+                        Kota Tangerang Selatan,
+                        Banten 15419
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Cirendeu+Tangerang+Selatan" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
             </div>
 
         </div>
@@ -101,7 +127,7 @@
     </div>
 
     <!-- JAKARTA -->
-    <div class="outlet-city">
+    <div class="outlet-city" data-province="Jakarta">
 
         <h3>Jakarta</h3>
 
@@ -109,49 +135,55 @@
 
         <div class="outlet-grid">
 
-            <!-- ITEM -->
             <div class="outlet-box">
-
-                <h4>Ragunan</h4>
-
-                <p>
-                    Jl. Harsono RM No.4,
-                    RT.7/RW.7, Ragunan,
-                    Ps. Minggu,
-                    Kota Jakarta Selatan,
-                    Daerah Khusus Ibukota Jakarta 12550
-                </p>
-
+                <div>
+                    <h4>Ragunan</h4>
+                    <p>
+                        Jl. Harsono RM No.4,
+                        RT.7/RW.7, Ragunan,
+                        Ps. Minggu,
+                        Kota Jakarta Selatan,
+                        Daerah Khusus Ibukota Jakarta 12550
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Ragunan+Jakarta+Selatan" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
             </div>
 
-            <!-- ITEM -->
             <div class="outlet-box">
-
-                <h4>Rawamangun</h4>
-
-                <p>
-                    Jl. Alu-Alu No.23,
-                    RT.14/RW.7, Jati,
-                    Kec. Pulo Gadung,
-                    Kota Jakarta Timur,
-                    Daerah Khusus Ibukota Jakarta 13220
-                </p>
-
+                <div>
+                    <h4>Rawamangun</h4>
+                    <p>
+                        Jl. Alu-Alu No.23,
+                        RT.14/RW.7, Jati,
+                        Kec. Pulo Gadung,
+                        Kota Jakarta Timur,
+                        Daerah Khusus Ibukota Jakarta 13220
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Rawamangun+Jakarta+Timur" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
             </div>
 
-            <!-- ITEM -->
             <div class="outlet-box">
-
-                <h4>Teratai Putih</h4>
-
-                <p>
-                    Jl. Teratai Putih Raya,
-                    RT.1/RW.1, Malaka Jaya,
-                    Kec. Duren Sawit,
-                    Kota Jakarta Timur,
-                    Daerah Khusus Ibukota Jakarta 13460
-                </p>
-
+                <div>
+                    <h4>Teratai Putih</h4>
+                    <p>
+                        Jl. Teratai Putih Raya,
+                        RT.1/RW.1, Malaka Jaya,
+                        Kec. Duren Sawit,
+                        Kota Jakarta Timur,
+                        Daerah Khusus Ibukota Jakarta 13460
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Teratai+Putih+Jakarta+Timur" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
             </div>
 
         </div>
@@ -159,362 +191,505 @@
     </div>
 
     <!-- JAWA BARAT -->
-<div class="outlet-city">
+    <div class="outlet-city" data-province="Jawa Barat">
 
-    <h3>Jawa Barat</h3>
+        <h3>Jawa Barat</h3>
 
-    <div class="outlet-line"></div>
+        <div class="outlet-line"></div>
 
-    <div class="outlet-grid">
+        <div class="outlet-grid">
 
-        <div class="outlet-box">
-            <h4>Baleendah</h4>
-            <p>
-                Jl. Jaksa Naranata, Baleendah,
-                Kec. Baleendah, Kabupaten Bandung,
-                Jawa Barat 40375
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Baleendah</h4>
+                    <p>
+                        Jl. Jaksa Naranata, Baleendah,
+                        Kec. Baleendah, Kabupaten Bandung,
+                        Jawa Barat 40375
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Baleendah+Bandung" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Banjar</h4>
-            <p>
-                Jl. Dr. Husein Kartasasmita No.3,
-                Banjar, Kec. Banjar,
-                Kota Banjar, Jawa Barat 46311
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Banjar</h4>
+                    <p>
+                        Jl. Dr. Husein Kartasasmita No.3,
+                        Banjar, Kec. Banjar,
+                        Kota Banjar, Jawa Barat 46311
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Banjar+Jawa+Barat" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Gandul</h4>
-            <p>
-                Jl. Raya Gandul No.23,
-                RW.8, Gandul, Kec. Cinere,
-                Kota Depok, Jawa Barat 16514
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Gandul</h4>
+                    <p>
+                        Jl. Raya Gandul No.23,
+                        RW.8, Gandul, Kec. Cinere,
+                        Kota Depok, Jawa Barat 16514
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Gandul+Cinere+Depok" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Juanda</h4>
-            <p>
-                Jl.IR H Juanda No.87,
-                Sukamulya, Bungursari,
-                Tasikmalaya, Jawa Barat 46134
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Juanda</h4>
+                    <p>
+                        Jl. Ir. H. Juanda No.87,
+                        Sukamulya, Bungursari,
+                        Tasikmalaya, Jawa Barat 46134
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Juanda+Tasikmalaya" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Kejayaan</h4>
-            <p>
-                Jl. Kejayaan No.301,
-                RW.90, Abadijaya,
-                Kec. Sukmajaya,
-                Kota Depok, Jawa Barat 16417
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Kejayaan</h4>
+                    <p>
+                        Jl. Kejayaan No.301,
+                        RW.90, Abadijaya,
+                        Kec. Sukmajaya,
+                        Kota Depok, Jawa Barat 16417
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Kejayaan+Depok" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Kiara Condong</h4>
-            <p>
-                Jl. Terusan Kiaracondong,
-                Binong, Kec. Batununggal,
-                Kota Bandung, Jawa Barat 40275
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Kiara Condong</h4>
+                    <p>
+                        Jl. Terusan Kiaracondong,
+                        Binong, Kec. Batununggal,
+                        Kota Bandung, Jawa Barat 40275
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Kiara+Condong+Bandung" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Limo</h4>
-            <p>
-                Jl. Limo Raya No.118,
-                Limo, Kec. Limo,
-                Kota Depok, Jawa Barat 16514
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Limo</h4>
+                    <p>
+                        Jl. Limo Raya No.118,
+                        Limo, Kec. Limo,
+                        Kota Depok, Jawa Barat 16514
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Limo+Depok" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Patriot</h4>
-            <p>
-                Jl. Patriot No.27-43,
-                Sukagalih, Kec. Tarogong Kidul,
-                Kabupaten Garut, Jawa Barat 44151
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Patriot</h4>
+                    <p>
+                        Jl. Patriot No.27-43,
+                        Sukagalih, Kec. Tarogong Kidul,
+                        Kabupaten Garut, Jawa Barat 44151
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Patriot+Garut" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>RTM Kelapa Dua</h4>
-            <p>
-                Jl. Prof. Lafran Pane,
-                Tugu, Kec. Cimanggis,
-                Kota Depok, Jawa Barat 16451
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>RTM Kelapa Dua</h4>
+                    <p>
+                        Jl. Prof. Lafran Pane,
+                        Tugu, Kec. Cimanggis,
+                        Kota Depok, Jawa Barat 16451
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+RTM+Kelapa+Dua+Depok" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Veteran</h4>
-            <p>
-                Jl. Veteran, Pakuwon,
-                Kec. Garut Kota,
-                Kabupaten Garut, Jawa Barat 44111
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Veteran</h4>
+                    <p>
+                        Jl. Veteran, Pakuwon,
+                        Kec. Garut Kota,
+                        Kabupaten Garut, Jawa Barat 44111
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Veteran+Garut" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Yudanegara</h4>
-            <p>
-                Jl. Yudanegara No.37a,
-                Yudanagara, Kec. Cihideung,
-                Kab. Tasikmalaya, Jawa Barat 46121
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Yudanegara</h4>
+                    <p>
+                        Jl. Yudanegara No.37a,
+                        Yudanagara, Kec. Cihideung,
+                        Kab. Tasikmalaya, Jawa Barat 46121
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Yudanegara+Tasikmalaya" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-    </div>
-
-</div>
-
-<!-- JAWA TENGAH -->
-<div class="outlet-city">
-
-    <h3>Jawa Tengah</h3>
-
-    <div class="outlet-line"></div>
-
-    <div class="outlet-grid">
-
-        <div class="outlet-box">
-            <h4>Pati</h4>
-            <p>
-                Jl. Penjawi Jl. Randu Kuning No.49,
-                Randukuning, Pati Lor,
-                Kec. Pati, Kabupaten Pati,
-                Jawa Tengah 59111
-            </p>
-        </div>
-
-        <div class="outlet-box">
-            <h4>Purbalingga</h4>
-            <p>
-                Jl. MT. Haryono,
-                Desa Karangsentul,
-                Karangsari, Kec. Padamara,
-                Kabupaten Purbalingga,
-                Jawa Tengah 53372
-            </p>
-        </div>
-
-        <div class="outlet-box">
-            <h4>Purwokerto GOR</h4>
-            <p>
-                Jl. Prof. Dr. Suharso,
-                Mangunjaya, Purwokerto Lor,
-                Kec. Purwokerto Tim.,
-                Kabupaten Banyumas,
-                Jawa Tengah 53114
-            </p>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- JAWA TIMUR -->
-<div class="outlet-city">
-
-    <h3>Jawa Timur</h3>
-
-    <div class="outlet-line"></div>
-
-    <div class="outlet-grid">
-
-        <div class="outlet-box">
-            <h4>Ponorogo</h4>
-            <p>
-                Jl. Jenderal Sudirman No.19,
-                Krajan, Pakunden,
-                Kec. Ponorogo,
-                Kabupaten Ponorogo,
-                Jawa Timur 63413
-            </p>
-        </div>
-
-        <div class="outlet-box">
-            <h4>Salak</h4>
-            <p>
-                Jl. Salak No.58,
-                RT.36/RW.11, Taman,
-                Kec. Taman,
-                Kota Madiun, Jawa Timur 63131
-            </p>
-        </div>
-
-        <div class="outlet-box">
-            <h4>Tulungagung</h4>
-            <p>
-                Jl. Hasanudin,
-                Kedung Indah, Kenayan,
-                Kec. Tulungagung,
-                Kabupaten Tulungagung,
-                Jawa Timur 66229
-            </p>
         </div>
 
     </div>
 
-</div>
+    <!-- JAWA TENGAH -->
+    <div class="outlet-city" data-province="Jawa Tengah">
 
-<!-- KALIMANTAN BARAT -->
-<div class="outlet-city">
+        <h3>Jawa Tengah</h3>
 
-    <h3>Kalimantan Barat</h3>
+        <div class="outlet-line"></div>
 
-    <div class="outlet-line"></div>
+        <div class="outlet-grid">
 
-    <div class="outlet-grid full">
+            <div class="outlet-box">
+                <div>
+                    <h4>Pati</h4>
+                    <p>
+                        Jl. Penjawi Jl. Randu Kuning No.49,
+                        Randukuning, Pati Lor,
+                        Kec. Pati, Kabupaten Pati,
+                        Jawa Tengah 59111
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Pati+Jawa+Tengah" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Pontianak</h4>
-            <p>
-                Jl. Karya Baru,
-                Bansir Darat,
-                South Pontianak,
-                Pontianak, West Kalimantan
-            </p>
+            <div class="outlet-box">
+                <div>
+                    <h4>Purbalingga</h4>
+                    <p>
+                        Jl. MT. Haryono,
+                        Desa Karangsentul,
+                        Karangsari, Kec. Padamara,
+                        Kabupaten Purbalingga,
+                        Jawa Tengah 53372
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Purbalingga" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
+
+            <div class="outlet-box">
+                <div>
+                    <h4>Purwokerto GOR</h4>
+                    <p>
+                        Jl. Prof. Dr. Suharso,
+                        Mangunjaya, Purwokerto Lor,
+                        Kec. Purwokerto Tim.,
+                        Kabupaten Banyumas,
+                        Jawa Tengah 53114
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Purwokerto+GOR" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
+
         </div>
 
     </div>
 
-</div>
+    <!-- JAWA TIMUR -->
+    <div class="outlet-city" data-province="Jawa Timur">
 
-<!-- KALIMANTAN TIMUR -->
-<div class="outlet-city">
+        <h3>Jawa Timur</h3>
 
-    <h3>Kalimantan Timur</h3>
+        <div class="outlet-line"></div>
 
-    <div class="outlet-line"></div>
+        <div class="outlet-grid">
 
-    <div class="outlet-grid">
+            <div class="outlet-box">
+                <div>
+                    <h4>Ponorogo</h4>
+                    <p>
+                        Jl. Jenderal Sudirman No.19,
+                        Krajan, Pakunden,
+                        Kec. Ponorogo,
+                        Kabupaten Ponorogo,
+                        Jawa Timur 63413
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Ponorogo" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Balikpapan Baru</h4>
-            <p>
-                Jl. MT Haryono No.6 RT 048,
-                Ruko Balikpapan Baru,
-                Damai, Kec. Balikpapan Kota,
-                Kota Balikpapan,
-                Kalimantan Timur 76114
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Salak</h4>
+                    <p>
+                        Jl. Salak No.58,
+                        RT.36/RW.11, Taman,
+                        Kec. Taman,
+                        Kota Madiun, Jawa Timur 63131
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Salak+Madiun" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Teuku Umar</h4>
-            <p>
-                Jl. Teuku Umar No.03,
-                Karang Anyar,
-                Kec. Sungai Kunjang,
-                Kota Samarinda,
-                Kalimantan Timur 75125
-            </p>
-        </div>
+            <div class="outlet-box">
+                <div>
+                    <h4>Tulungagung</h4>
+                    <p>
+                        Jl. Hasanudin,
+                        Kedung Indah, Kenayan,
+                        Kec. Tulungagung,
+                        Kabupaten Tulungagung,
+                        Jawa Timur 66229
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Tulungagung" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-    </div>
-
-</div>
-
-<!-- LAMPUNG -->
-<div class="outlet-city">
-
-    <h3>Lampung</h3>
-
-    <div class="outlet-line"></div>
-
-    <div class="outlet-grid full">
-
-        <div class="outlet-box">
-            <h4>Rawalaut</h4>
-            <p>
-                Jl. Hos Cokroaminoto No.39,
-                Kel. Rw. Laut,
-                Kec. Enggal,
-                Kota Bandar Lampung,
-                Lampung 35213
-            </p>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- NUSA TENGGARA TIMUR -->
-<div class="outlet-city">
-
-    <h3>Nusa Tenggara Timur</h3>
-
-    <div class="outlet-line"></div>
-
-    <div class="outlet-grid full">
-
-        <div class="outlet-box">
-            <h4>Kupang</h4>
-            <p>
-                Jl. El Tari,
-                Naikoten I,
-                Kec. Kota Raja,
-                Kota Kupang,
-                Nusa Tenggara
-            </p>
         </div>
 
     </div>
 
-</div>
+    <!-- KALIMANTAN BARAT -->
+    <div class="outlet-city" data-province="Kalimantan Barat">
 
-<!-- RIAU -->
-<div class="outlet-city">
+        <h3>Kalimantan Barat</h3>
 
-    <h3>Riau</h3>
+        <div class="outlet-line"></div>
 
-    <div class="outlet-line"></div>
+        <div class="outlet-grid full">
 
-    <div class="outlet-grid full">
+            <div class="outlet-box">
+                <div>
+                    <h4>Pontianak</h4>
+                    <p>
+                        Jl. Karya Baru,
+                        Bansir Darat,
+                        Pontianak Selatan,
+                        Kota Pontianak, Kalimantan Barat
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Pontianak" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Aviari</h4>
-            <p>
-                Jl. R. Suprapto,
-                ruko center point blok b no 11 pemda 2,
-                Buliang, Kec. Batu Aji,
-                Kota Batam,
-                Kepulauan Riau 29425
-            </p>
         </div>
 
     </div>
 
-</div>
+    <!-- KALIMANTAN TIMUR -->
+    <div class="outlet-city" data-province="Kalimantan Timur">
 
-<!-- SULAWESI SELATAN -->
-<div class="outlet-city">
+        <h3>Kalimantan Timur</h3>
 
-    <h3>Sulawesi Selatan</h3>
+        <div class="outlet-line"></div>
 
-    <div class="outlet-line"></div>
+        <div class="outlet-grid">
 
-    <div class="outlet-grid full">
+            <div class="outlet-box">
+                <div>
+                    <h4>Balikpapan Baru</h4>
+                    <p>
+                        Jl. MT Haryono No.6 RT 048,
+                        Ruko Balikpapan Baru,
+                        Damai, Kec. Balikpapan Kota,
+                        Kota Balikpapan,
+                        Kalimantan Timur 76114
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Balikpapan+Baru" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-        <div class="outlet-box">
-            <h4>Daeng Tata</h4>
+            <div class="outlet-box">
+                <div>
+                    <h4>Teuku Umar</h4>
+                    <p>
+                        Jl. Teuku Umar No.03,
+                        Karang Anyar,
+                        Kec. Sungai Kunjang,
+                        Kota Samarinda,
+                        Kalimantan Timur 75125
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Teuku+Umar+Samarinda" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
 
-            <p>
-                Jl. Daeng tata raya no 65
-                Kelurahan Bonto duri
-                Kecamatan tamalate
-                Kota Makassar
-                SUL-SEL
-            </p>
         </div>
 
     </div>
 
-</div>
+    <!-- KEPULAUAN RIAU -->
+    <div class="outlet-city" data-province="Kepulauan Riau">
+
+        <h3>Kepulauan Riau</h3>
+
+        <div class="outlet-line"></div>
+
+        <div class="outlet-grid full">
+
+            <div class="outlet-box">
+                <div>
+                    <h4>Aviari</h4>
+                    <p>
+                        Jl. R. Suprapto,
+                        Ruko Center Point Blok B No. 11 Pemda 2,
+                        Buliang, Kec. Batu Aji,
+                        Kota Batam,
+                        Kepulauan Riau 29425
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Aviari+Batam" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LAMPUNG -->
+    <div class="outlet-city" data-province="Lampung">
+
+        <h3>Lampung</h3>
+
+        <div class="outlet-line"></div>
+
+        <div class="outlet-grid full">
+
+            <div class="outlet-box">
+                <div>
+                    <h4>Rawalaut</h4>
+                    <p>
+                        Jl. Hos Cokroaminoto No.39,
+                        Kel. Rw. Laut,
+                        Kec. Enggal,
+                        Kota Bandar Lampung,
+                        Lampung 35213
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Rawalaut+Bandar+Lampung" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NUSA TENGGARA TIMUR -->
+    <div class="outlet-city" data-province="Nusa Tenggara Timur">
+
+        <h3>Nusa Tenggara Timur</h3>
+
+        <div class="outlet-line"></div>
+
+        <div class="outlet-grid full">
+
+            <div class="outlet-box">
+                <div>
+                    <h4>Kupang</h4>
+                    <p>
+                        Jl. El Tari,
+                        Naikoten I,
+                        Kec. Kota Raja,
+                        Kota Kupang,
+                        Nusa Tenggara Timur
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Kupang+NTT" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SULAWESI SELATAN -->
+    <div class="outlet-city" data-province="Sulawesi Selatan">
+
+        <h3>Sulawesi Selatan</h3>
+
+        <div class="outlet-line"></div>
+
+        <div class="outlet-grid full">
+
+            <div class="outlet-box">
+                <div>
+                    <h4>Daeng Tata</h4>
+                    <p>
+                        Jl. Daeng Tata Raya No. 65,
+                        Kelurahan Bonto Duri,
+                        Kecamatan Tamalate,
+                        Kota Makassar,
+                        Sulawesi Selatan
+                    </p>
+                </div>
+                <a class="outlet-maps-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ayam+Geprek+Juara+Daeng+Tata+Makassar" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    Buka di Google Maps
+                </a>
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
@@ -526,7 +701,7 @@
         <!-- LOGO -->
         <div class="footer-logo">
 
-            <img src="https://ayamgeprekjuara.com/wp-content/uploads/2024/10/logo-agj-new-removebg-preview.png" alt="">
+            <img src="https://ayamgeprekjuara.com/wp-content/uploads/2024/10/logo-agj-new-removebg-preview.png" alt="Logo Ayam Geprek Juara" loading="lazy" decoding="async">
 
         </div>
 
@@ -542,9 +717,10 @@
         <!-- MENU -->
         <div class="footer-menu">
 
-            <a href="menu.html">Produk & Menu</a>
+            <a href="menu.html">Produk &amp; Menu</a>
             <a href="kemitraan.html">Info Kemitraan</a>
-            
+            <a href="outlet.html">Outlet</a>
+
         </div>
 
     </div>
@@ -552,20 +728,22 @@
     <!-- COPYRIGHT -->
     <div class="copyright">
 
-        © 2024 AyamGeprekJuara. All rights reserved
+        © 2026 Ayam Geprek Juara. All rights reserved.
 
     </div>
 
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js" defer></script>
 
 <!-- WHATSAPP FLOAT -->
 <a href="https://wa.me/6283136971932?text=Halo%20AGJ%2C%20saya%20ingin%20bertanya"
 class="wa-float"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Chat via WhatsApp">
 
-    <i class="fa-brands fa-whatsapp"></i>
+    <svg class="icon" viewBox="0 0 448 512" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
 
 </a>
 

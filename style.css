@@ -1,3168 +1,2045 @@
-/* RESET */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
-}
+/* =========================
+   DESIGN TOKENS (LIGHTWEIGHT & UNIFIED)
+========================= */
+:root {
+    --bg-yellow: #ffd400;
+    --bg-yellow-soft: #f7d325;
+    --bg-light: #f3f3f3;
+    --bg-card: #f5f5f5;
+    --bg-white: #ffffff;
+    --bg-dark: #222222;
 
-/* BODY */
-body{
-    background:#ffd400;
-    overflow-x:hidden;
-}
+    --red-primary: #d60000;
+    --red-dark: #b30000;
+    --red-accent: #c53b2d;
+    --red-hero: #ff1b1b;
 
-/* HEADER */
-.header{
-    width:100%;
-    height:90px;
-    background:#ffd400;
+    --text-dark: #222222;
+    --text-muted: #555555;
+    --text-light: #ffffff;
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:60px;
+    --radius-card: 16px;
+    --radius-btn: 10px;
+    --radius-pill: 50px;
 
-    position:fixed;
-    top:0;
-    left:0;
-    z-index:999;
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-btn: 0 4px 10px rgba(214, 0, 0, 0.22);
 
-    padding:0 5%;
-
-    box-shadow:0 3px 10px rgba(0,0,0,0.08);
-
-    transition:0.4s;
-}
-
-/* LOGO */
-.logo img{
-    width:120px;
-    display:block;
+    --container-max: 1200px;
+    --section-pad: 80px 6% 90px;
+    --section-pad-tablet: 68px 5% 80px;
+    --section-pad-mobile: 52px 18px 64px;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition: 0.3s var(--ease-smooth);
 }
 
 /* =========================
-   MODERN NAVBAR
+   RESET & GLOBAL
 ========================= */
-
-.nav{
-    display:flex;
-    align-items:center;
-    gap:18px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* LINK */
-.nav a{
-    position:relative;
-
-    text-decoration:none;
-
-    color:#d60000;
-
-    font-size:14px;
-    font-weight:800;
-
-    text-transform:uppercase;
-    letter-spacing:1px;
-
-    padding:
-    12px 20px;
-
-    border-radius:50px;
-
-    transition:
-    all 0.35s ease;
-
-    overflow:hidden;
+html {
+    scroll-behavior: smooth;
 }
 
-/* HOVER */
-.nav a:hover{
-    color:#fff;
-
-    background:#d60000;
-
-    transform:
-    translateY(-3px);
-
-    box-shadow:
-    0 10px 20px rgba(214,0,0,0.25);
+html,
+body {
+    overflow-x: hidden;
 }
 
-/* ACTIVE */
-.nav a.active{
-    background:#d60000;
-
-    color:#fff;
-
-    box-shadow:
-    0 10px 20px rgba(214,0,0,0.3);
+[id] {
+    scroll-margin-top: 100px;
 }
 
-/* EFFECT */
-.nav a::before{
-    content:'';
-
-    position:absolute;
-
-    top:0;
-    left:-100%;
-
-    width:100%;
-    height:100%;
-
-    background:
-    linear-gradient(
-        120deg,
-        transparent,
-        rgba(255,255,255,0.4),
-        transparent
-    );
-
-    transition:0.6s;
+body {
+    background: var(--bg-yellow);
+    color: var(--text-dark);
 }
 
-/* HOVER EFFECT */
-.nav a:hover::before{
-    left:100%;
+section {
+    position: relative;
+    overflow: hidden;
 }
 
-/* HAMBURGER */
-.hamburger{
-    display:none;
-    font-size:28px;
-    color:#d60000;
-    cursor:pointer;
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .header{
-        justify-content:space-between;
-        height:80px;
-    }
-
-    .hamburger{
-        display:block;
-    }
-
-    .nav{
-    position:absolute;
-
-    top:80px;
-    left:0;
-
-    width:100%;
-
-    background:
-    rgba(255,212,0,0.97);
-
-    backdrop-filter:blur(12px);
-
-    flex-direction:column;
-
-    gap:15px;
-
-    padding:25px;
-
-    display:none;
-
-    box-shadow:
-    0 15px 35px rgba(0,0,0,0.15);
+button,
+a {
+    transition: background-color var(--transition), color var(--transition), transform var(--transition), opacity var(--transition);
 }
 
-/* ACTIVE */
-.nav.active{
-    display:flex;
+/* SMOOTH SCROLL-IN (GPU ONLY, BELOW-THE-FOLD ONLY) */
+.smooth-in {
+    transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
 }
 
-    .logo img{
-        width:100px;
-    }
-
+.smooth-in:not(.in-view) {
+    opacity: 0;
+    transform: translateY(18px);
 }
 
-/* HEADER HIDE */
-.header.hide{
-    transform:translateY(-100%);
+.icon {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
 }
 
 /* =========================
-   FAVORITE MENU
+   HEADER & NAVBAR (ALL PAGES)
 ========================= */
-
-.favorite-menu{
-    width:100%;
-    padding:90px 5%;
-    background:#ffd400;
-    position:relative;
+.header {
+    width: 100%;
+    height: 90px;
+    background: var(--bg-yellow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    padding: 0 5%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.38s var(--ease-smooth);
+    will-change: transform;
 }
 
-/* CONTAINER */
-.favorite-container{
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(350px,1fr));
-
-    gap:50px;
-
-    align-items:center;
+.header.hide {
+    transform: translateY(-100%);
 }
 
-/* ITEM */
-.favorite-item{
-    text-align:center;
+.logo a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
 }
 
-/* IMAGE */
-.favorite-item img{
-    width:100%;
-    height:520px;
-
-    object-fit:cover;
-
-    border-radius:22px;
-
-    transition:0.4s;
-
-    box-shadow:
-    0 12px 30px rgba(0,0,0,0.15);
+.logo img {
+    width: 120px;
 }
 
-/* HOVER */
-.favorite-item:hover img{
-    transform:translateY(-10px);
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
-/* BUTTON */
-.favorite-item a{
-    display:inline-block;
-
-    margin-top:18px;
-
-    background:#c53b2d;
-    color:#fff;
-
-    padding:15px 35px;
-
-    border-radius:10px;
-
-    text-decoration:none;
-
-    font-size:20px;
-    font-weight:700;
-
-    transition:0.3s;
-    box-shadow:0 5px 15px rgba(197,59,45,0.3);
+.nav a {
+    text-decoration: none;
+    color: var(--red-primary);
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 11px 18px;
+    border-radius: var(--radius-pill);
 }
 
-/* HOVER BUTTON */
-.favorite-item a:hover{
-    background:#111;
+.nav a:hover {
+    color: var(--text-light);
+    background: var(--red-primary);
 }
 
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .favorite-menu{
-        padding:70px 15px;
-    }
-
-    .favorite-container{
-        grid-template-columns:1fr;
-        gap:35px;
-    }
-
-    .favorite-item img{
-        height:auto;
-    }
-
-    .favorite-item a{
-        width:100%;
-        font-size:17px;
-    }
-
+.nav a.active {
+    background: var(--red-primary);
+    color: var(--text-light);
 }
 
-.favorite-item img{
-    background:#fff;
-}
-
-/* HERO */
-.hero{
-    width:100%;
-    min-height:130vh;
-
-    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-
-    position:relative;
-
-    display:flex;
-    align-items:center;
-
-    padding:
-    140px 6% 100px;
-
-    overflow:hidden;
-}
-
-/* OVERLAY */
-.overlay{
-    position:absolute;
-
-    width:100%;
-    height:100%;
-
-    background:rgba(0,0,0,0.65);
-
-    top:0;
-    left:0;
-}
-
-/* CONTENT */
-.hero-content{
-    width:100%;
-
-    position:relative;
-    z-index:2;
-
-    display:flex;
-
-    justify-content:space-between;
-    align-items:center;
-
-    gap:60px;
-
-    flex-wrap:wrap;
-}
-
-/* TEXT */
-.hero-text{
-    flex:1;
-    min-width:300px;
-}
-
-/* SUBTITLE */
-.hero-text h2{
-    color:#ff0000;
-
-    font-size:70px;
-    font-weight:900;
-
-    line-height:1.1;
-
-    margin-bottom:10px;
-}
-
-/* TITLE */
-.hero-text h1{
-    color:#fff;
-
-    font-size:55px;
-    font-weight:800;
-
-    line-height:1.3;
-
-    margin-bottom:25px;
-}
-
-/* DESCRIPTION */
-.hero-text p{
-    color:#fff;
-
-    line-height:1.9;
-
-    margin-bottom:30px;
-
-    max-width:550px;
-
-    font-size:17px;
-}
-
-/* BUTTON */
-.btn{
-    display:inline-block;
-
-    background:#ff0000;
-    color:#fff;
-
-    padding:15px 38px;
-
-    border-radius:50px;
-
-    text-decoration:none;
-
-    font-weight:700;
-    font-size:16px;
-
-    transition:0.3s;
-
-    box-shadow:
-    0 10px 20px rgba(255,0,0,0.3);
-}
-
-/* HOVER */
-.btn:hover{
-    transform:translateY(-5px);
-}
-
-/* HERO IMAGE */
-.hero-image{
-    flex:1;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    min-width:300px;
-}
-
-/* IMAGE */
-.hero-image img{
-    width:100%;
-    max-width:420px;
-
-    border-radius:30px;
-
-    box-shadow:
-    0 20px 40px rgba(0,0,0,0.4);
+.hamburger {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--red-primary);
+    cursor: pointer;
+    line-height: 0;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
 }
 
 /* =========================
-   TABLET
+   UNIFIED SUBPAGE HERO (ALL SUBPAGES)
 ========================= */
+.menu-hero,
+.outlet-hero,
+.profile-hero,
+.promo-hero,
+.mitra-hero,
+.karir-hero {
+    width: 100%;
+    height: 430px;
+    padding: 90px 0 70px;
+    background: #1a1a1a url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=') center / cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-@media(max-width:991px){
+.menu-overlay,
+.outlet-overlay,
+.profile-overlay,
+.promo-overlay,
+.mitra-overlay,
+.karir-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
+}
 
-    .hero{
-        padding:
-        130px 30px 80px;
-    }
+.menu-hero-content,
+.outlet-hero-content,
+.profile-hero-content,
+.promo-hero-content,
+.mitra-hero-content,
+.karir-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+}
 
-    .hero-content{
-        gap:40px;
-    }
+.menu-hero-content h1,
+.outlet-hero-content h1,
+.profile-hero-content h1,
+.promo-hero-content h1,
+.mitra-hero-content h1,
+.karir-hero-content h1 {
+    color: var(--red-hero);
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.2;
+}
 
-    .hero-text h2{
-        font-size:50px;
-    }
-
-    .hero-text h1{
-        font-size:38px;
-    }
-
+.wave-menu,
+.wave-outlet,
+.wave-profile,
+.wave-promo,
+.wave-mitra,
+.wave-karir {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 130px;
+    background: var(--bg-yellow);
+    border-radius: 100% 100% 0 0;
 }
 
 /* =========================
-   MOBILE
+   UNIFIED SECTIONS, TITLES & BUTTONS
 ========================= */
-
-@media(max-width:768px){
-
-    .hero{
-        min-height:auto;
-
-        padding:
-        120px 20px 70px;
-    }
-
-    .hero-content{
-        flex-direction:column;
-
-        text-align:center;
-
-        gap:35px;
-    }
-
-    .hero-text{
-        min-width:100%;
-    }
-
-    .hero-text h2{
-        font-size:38px;
-    }
-
-    .hero-text h1{
-        font-size:28px;
-
-        line-height:1.5;
-    }
-
-    .hero-text p{
-        font-size:15px;
-
-        max-width:100%;
-
-        line-height:1.8;
-    }
-
-    .btn{
-        width:100%;
-
-        text-align:center;
-
-        padding:15px 20px;
-    }
-
-    .hero-image{
-        min-width:100%;
-    }
-
-    .hero-image img{
-        width:100%;
-        max-width:320px;
-    }
-
+.favorite-menu,
+.promo,
+.menu-page,
+.outlet-page,
+.profile-section,
+.promo-page,
+.mitra-section,
+.info-kemitraan,
+.karir-section {
+    width: 100%;
+    padding: var(--section-pad);
+    background: var(--bg-yellow);
 }
 
-/* LOGO */
-.logo a{
-    text-decoration:none;
-    display:flex;
-    align-items:center;
+.menu-section,
+.extra-menu,
+.drink-menu,
+.map-section {
+    width: 100%;
+    padding: var(--section-pad);
+    background: var(--bg-light);
 }
 
-/* GAMBAR LOGO */
-.logo img{
-    width:120px;
-    transition:0.3s;
+.menu-title,
+.menu-page-title,
+.outlet-title,
+.profile-title,
+.promo-page-title,
+.mitra-title,
+.karir-title,
+.drink-title {
+    text-align: center;
+    margin-bottom: 48px;
 }
 
-/* HOVER LOGO */
-.logo img:hover{
-    transform:scale(1.05);
+.promo h2,
+.menu-title h2,
+.menu-page-title h2,
+.outlet-title h2,
+.profile-title h2,
+.promo-page-title h2,
+.mitra-title h2,
+.karir-title h2,
+.drink-title h2 {
+    text-align: center;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--red-primary);
+    line-height: 1.15;
+}
+
+.promo h2 {
+    margin-bottom: 48px;
+}
+
+/* UNIFIED CONTAINER WIDTH */
+.hero-content,
+.favorite-container,
+.promo-container,
+.menu-wrapper,
+.menu-page-wrapper,
+.extra-menu-wrapper,
+.drink-wrapper,
+.outlet-city,
+.profile-wrapper,
+.promo-page-wrapper,
+.mitra-wrapper,
+.info-container,
+.karir-wrapper,
+.footer-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* UNIFIED ACTION BUTTONS */
+.favorite-item a,
+.promo-item a,
+.promo-card a,
+.karir-btn,
+.info-btn {
+    display: inline-block;
+    background: var(--red-primary);
+    color: var(--text-light);
+    padding: 14px 30px;
+    border-radius: var(--radius-btn);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: var(--shadow-btn);
+}
+
+.favorite-item a:hover,
+.promo-item a:hover,
+.promo-card a:hover,
+.karir-btn:hover,
+.info-btn:hover {
+    background: #111;
+    transform: translateY(-2px);
+}
+
+/* UNIFIED CARDS */
+.menu-card,
+.outlet-box,
+.profile-box,
+.karir-box {
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition);
+}
+
+.menu-card:hover,
+.outlet-box:hover,
+.profile-box:hover,
+.karir-box:hover {
+    transform: translateY(-5px);
 }
 
 /* =========================
-   PROMO
+   HOME HERO
 ========================= */
-
-.promo{
-    width:100%;
-    padding:100px 5%;
-    background:#ffd400;
+.hero {
+    width: 100%;
+    min-height: 75vh;
+    background: #1a1a1a url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=') center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 130px 6% 90px;
 }
 
-/* TITLE */
-.promo h2{
-    text-align:center;
-
-    font-size:70px;
-    font-weight:900;
-
-    color:#d60000;
-
-    margin-bottom:60px;
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.68);
 }
 
-/* CONTAINER */
-.promo-container{
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(350px,1fr));
-
-    gap:40px;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
 }
 
-/* ITEM */
-.promo-item{
-    text-align:center;
+.hero-text {
+    flex: 1;
+    min-width: 280px;
 }
 
-/* IMAGE */
-.promo-item img{
-    width:100%;
-    height:500px;
-
-    object-fit:cover;
-
-    border-radius:25px;
-
-    transition:0.4s;
-
-    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+.hero-text h2 {
+    color: var(--red-hero);
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 10px;
 }
 
-/* HOVER */
-.promo-item:hover img{
-    transform:translateY(-10px);
+.hero-text h1 {
+    color: var(--text-light);
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 22px;
 }
 
-/* BUTTON */
-.promo-item a{
-    display:inline-block;
-
-    margin-top:20px;
-
-    background:#c53b2d;
-    color:#fff;
-
-    padding:15px 35px;
-
-    border-radius:8px;
-
-    text-decoration:none;
-
-    font-size:20px;
-    font-weight:700;
-
-    transition:0.3s;
+.hero-text p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    max-width: 540px;
+    font-size: 17px;
 }
 
-/* HOVER BUTTON */
-.promo-item a:hover{
-    background:#111;
+.btn {
+    display: inline-block;
+    background: var(--red-primary);
+    color: var(--text-light);
+    padding: 14px 36px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: var(--shadow-btn);
 }
 
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .promo h2{
-        font-size:45px;
-    }
-
-    .promo-item img{
-        height:auto;
-    }
-
-    .promo-item a{
-        width:100%;
-        font-size:18px;
-    }
-
+.btn:hover {
+    background: #111;
+    transform: translateY(-2px);
 }
 
 /* =========================
-   MENU SECTION
+   FAVORITE MENU & PROMO (HOME)
 ========================= */
-
-.menu-section{
-    width:100%;
-    padding:100px 6%;
-    background:#f3f3f3;
-    position:relative;
+.favorite-container,
+.promo-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 36px;
+    align-items: center;
 }
 
-/* TITLE */
-.menu-title{
-    text-align:center;
-    margin-bottom:60px;
+.favorite-item,
+.promo-item {
+    text-align: center;
 }
 
-.menu-title h2{
-    font-size:70px;
-    font-weight:900;
-    color:#df1111;
+.favorite-item img,
+.promo-item img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition);
 }
 
-/* WRAPPER */
-.menu-wrapper{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:30px;
+.favorite-item:hover img,
+.promo-item:hover img {
+    transform: translateY(-4px);
 }
 
-/* COLUMN */
-.menu-column{
-    display:flex;
-    flex-direction:column;
-    gap:35px;
-}
-
-/* ITEM */
-.menu-item{
-    display:flex;
-    align-items:flex-start;
-    gap:18px;
-
-    padding-bottom:20px;
-
-    border-bottom:
-    2px dotted rgba(0,0,0,0.15);
-
-    transition:0.3s;
-}
-
-/* HOVER */
-.menu-item:hover{
-    transform:translateX(8px);
-}
-
-/* IMAGE */
-.menu-item img{
-    width:125px;
-    height:125px;
-
-    object-fit:cover;
-
-    border-radius:18px;
-
-    box-shadow:0 8px 20px rgba(0,0,0,0.15);
-}
-
-/* CONTENT */
-.menu-content{
-    flex:1;
-}
-
-/* TITLE */
-.menu-content h3{
-    font-size:24px;
-    color:#13233f;
-    margin-bottom:15px;
-}
-
-/* DESC */
-.menu-content p{
-    color:#666;
-    line-height:1.7;
-    font-size:17px;
-}
-
-/* PRICE */
-.menu-price{
-    font-size:22px;
-    font-weight:700;
-    color:#c48a00;
-
-    white-space:nowrap;
-
-    margin-top:90px;
+.favorite-item a,
+.promo-item a {
+    margin-top: 16px;
 }
 
 /* =========================
-   MOBILE MENU STYLE
+   MENU SECTION (HOME)
 ========================= */
-
-@media(max-width:768px){
-
-    .menu-section{
-        padding:70px 15px;
-    }
-
-    .menu-wrapper{
-        grid-template-columns:1fr;
-        gap:0;
-    }
-
-    .menu-column{
-        gap:0;
-    }
-
-    /* CARD MENU */
-    .menu-item{
-        background:#fff;
-
-        border-radius:18px;
-
-        padding:12px;
-
-        margin-bottom:15px;
-
-        display:flex;
-        flex-direction:row;
-        align-items:flex-start;
-
-        gap:12px;
-
-        box-shadow:0 5px 15px rgba(0,0,0,0.08);
-
-        border:none;
-    }
-
-    /* IMAGE */
-    .menu-item img{
-        width:85px;
-        height:85px;
-
-        border-radius:12px;
-
-        object-fit:cover;
-
-        flex-shrink:0;
-    }
-
-    /* CONTENT */
-    .menu-content{
-        flex:1;
-    }
-
-    /* TITLE */
-    .menu-content h3{
-        font-size:15px;
-        line-height:1.5;
-        margin-bottom:8px;
-    }
-
-    /* DESC */
-    .menu-content p{
-        font-size:11px;
-        line-height:1.6;
-        color:#666;
-    }
-
-    /* PRICE */
-    .menu-price{
-        margin-top:8px;
-
-        font-size:14px;
-        font-weight:700;
-
-        color:#c48a00;
-    }
-
-    /* TITLE SECTION */
-    .menu-title h2{
-        font-size:42px;
-    }
-
+.menu-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
 }
 
-/* IMAGE FIX */
-img{
-    max-width:100%;
-    display:block;
+.menu-column {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
 }
 
-/* SECTION */
-section{
-    position:relative;
-    overflow:hidden;
+.menu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 18px;
+    border-bottom: 2px dotted rgba(0, 0, 0, 0.14);
+    text-decoration: none;
+    color: inherit;
 }
 
-/* =========================
-   FOOTER AGJ
-========================= */
-
-.footer-agj{
-    width:100%;
-    background:#ffd400;
-
-    padding:80px 8% 40px;
-
-    position:relative;
+.menu-item:hover .menu-content h3 {
+    color: var(--red-primary);
 }
 
-/* CONTAINER */
-.footer-container{
-    width:100%;
-
-    display:grid;
-
-    grid-template-columns:
-    1.2fr 1fr 1fr;
-
-    gap:120px;
-
-    align-items:start;
+.menu-item img {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    flex-shrink: 0;
 }
 
-/* LOGO */
-.footer-logo{
-    display:flex;
-    align-items:flex-start;
+.menu-content {
+    flex: 1;
 }
 
-.footer-logo img{
-    width:230px;
+.menu-content h3 {
+    font-size: 21px;
+    color: #13233f;
+    margin-bottom: 8px;
 }
 
-/* MENU */
-.footer-menu{
-    display:flex;
-    flex-direction:column;
-    gap:22px;
+.menu-content p {
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-size: 16px;
 }
 
-/* LINK */
-.footer-menu a{
-    text-decoration:none;
-
-    color:#555;
-
-    font-size:18px;
-    font-weight:500;
-
-    transition:0.3s;
+.menu-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #c48a00;
+    white-space: nowrap;
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
 }
 
-/* HOVER */
-.footer-menu a:hover{
-    color:#d60000;
-    transform:translateX(5px);
+.menu-order-tag {
+    display: inline-block;
+    background: var(--red-primary);
+    color: var(--text-light);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
 }
 
-/* COPYRIGHT */
-.copyright{
-    width:100%;
-
-    margin-top:60px;
-
-    text-align:center;
-
-    color:#fff;
-
-    font-size:18px;
-    font-weight:500;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .footer-agj{
-        padding:60px 20px 30px;
-    }
-
-    .footer-container{
-        grid-template-columns:1fr;
-
-        gap:45px;
-
-        text-align:center;
-    }
-
-    .footer-logo{
-        justify-content:center;
-    }
-
-    .footer-logo img{
-        width:180px;
-    }
-
-    .footer-menu{
-        align-items:center;
-    }
-
-    .footer-menu a{
-        font-size:17px;
-    }
-
-    .copyright{
-        margin-top:40px;
-        font-size:15px;
-    }
-
-}
-
-/* GLOBAL FIX */
-body{
-    overflow-x:hidden;
-}
-
-/* BUTTON */
-a{
-    transition:0.3s;
-}
-
-/* HOVER IMAGE */
-img{
-    transition:0.4s;
+.menu-item:hover .menu-order-tag {
+    background: #111;
 }
 
 /* =========================
    MENU PAGE
 ========================= */
-
-.menu-hero{
-    width:100%;
-    height:500px;
-
-    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
-    background-size:cover;
-    background-position:center;
-
-    position:relative;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
+.menu-tabs {
+    max-width: var(--container-max);
+    margin: 0 auto 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
 
-/* OVERLAY */
-.menu-overlay{
-    position:absolute;
-    width:100%;
-    height:100%;
-
-    background:rgba(0,0,0,0.65);
-
-    top:0;
-    left:0;
+.menu-tabs a {
+    text-decoration: none;
+    background: var(--bg-white);
+    color: var(--red-primary);
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-/* CONTENT */
-.menu-hero-content{
-    position:relative;
-    z-index:2;
-
-    text-align:center;
+.menu-tabs a:hover {
+    background: var(--red-primary);
+    color: var(--text-light);
 }
 
-.menu-hero-content h1{
-    color:#ff1b1b;
-
-    font-size:55px;
-    font-weight:900;
+.menu-page-wrapper {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
 }
 
-/* WAVE */
-.wave-menu{
-    position:absolute;
-    bottom:-1px;
-    left:0;
-
-    width:100%;
-    height:160px;
-
-    background:#ffd400;
-
-    border-radius:
-    100% 100% 0 0;
+.menu-card {
+    background: var(--bg-card);
+    overflow: hidden;
 }
 
-/* SECTION */
-.menu-page{
-    width:100%;
-    padding:70px 6% 100px;
-
-    background:#ffd400;
+.menu-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
 }
 
-/* TITLE */
-.menu-page-title{
-    text-align:center;
-    margin-bottom:60px;
+.menu-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.45s var(--ease-smooth);
 }
 
-.menu-page-title h2{
-    font-size:70px;
-    font-weight:900;
-
-    color:#df1111;
+.menu-card:hover img {
+    transform: scale(1.04);
 }
 
-/* WRAPPER */
-.menu-page-wrapper{
-    width:100%;
-    max-width:1200px;
-
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(4,1fr);
-
-    gap:25px;
+.menu-card-content {
+    padding: 18px;
 }
 
-/* CARD */
-.menu-card{
-    background:#f5f5f5;
-
-    border-radius:18px;
-
-    overflow:hidden;
-
-    transition:0.4s;
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.12);
+.menu-card-content h3 {
+    font-size: 19px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
 }
 
-/* HOVER */
-.menu-card:hover{
-    transform:
-    translateY(-10px)
-    scale(1.02);
-
-    box-shadow:
-    0 25px 45px rgba(0,0,0,0.18);
+.menu-card-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
 }
 
-
-
-/* IMAGE */
-.menu-card img{
-    width:100%;
-    height:320px;
-
-    object-fit:cover;
+.menu-card-content span {
+    color: var(--red-primary);
+    font-size: 20px;
+    font-weight: 800;
 }
 
-/* CONTENT */
-.menu-card-content{
-    padding:20px;
+/* EXTRA MENU */
+.extra-menu-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
 }
 
-/* TITLE */
-.menu-card-content h3{
-    font-size:20px;
-    color:#111;
-
-    margin-bottom:15px;
+.extra-column h2 {
+    color: var(--red-primary);
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 32px;
+    text-align: center;
 }
 
-/* DESC */
-.menu-card-content p{
-    font-size:14px;
-    color:#666;
-
-    line-height:1.7;
-
-    margin-bottom:20px;
+.extra-item,
+.drink-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px dotted rgba(0, 0, 0, 0.2);
 }
 
-/* PRICE */
-.menu-card-content span{
-    color:#0066cc;
-
-    font-size:22px;
-    font-weight:800;
+.extra-item span,
+.drink-item span {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.5;
 }
 
-@media(max-width:768px){
+.extra-item b,
+.drink-item b {
+    font-size: 17px;
+    color: var(--text-dark);
+    white-space: nowrap;
+}
 
-    .menu-page-wrapper{
-        grid-template-columns:1fr;
-    }
+/* DRINK MENU */
+.drink-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
 
+.drink-column {
+    display: flex;
+    flex-direction: column;
 }
 
 /* =========================
    OUTLET PAGE
 ========================= */
-
-.outlet-hero{
-    width:100%;
-    height:450px;
-
-    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
-    background-size:cover;
-    background-position:center;
-
-    position:relative;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
+.outlet-filter {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
 }
 
-/* OVERLAY */
-.outlet-overlay{
-    position:absolute;
-    width:100%;
-    height:100%;
-
-    background:rgba(0,0,0,0.65);
-
-    top:0;
-    left:0;
+.outlet-search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
 }
 
-/* CONTENT */
-.outlet-hero-content{
-    position:relative;
-    z-index:2;
-
-    text-align:center;
+.outlet-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
 }
 
-.outlet-hero-content h1{
-    color:#ff1b1b;
-
-    font-size:65px;
-    font-weight:900;
-
-    margin-bottom:20px;
+.outlet-filter input,
+.outlet-filter select {
+    height: 48px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-btn);
+    background: var(--bg-white);
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: var(--shadow-card);
+    outline: none;
 }
 
-.outlet-hero-content p{
-    color:#fff;
-    font-size:20px;
+.outlet-filter input {
+    width: 100%;
+    padding: 0 16px 0 44px;
 }
 
-/* WAVE */
-.wave-outlet{
-    position:absolute;
-    bottom:-1px;
-    left:0;
-
-    width:100%;
-    height:140px;
-
-    background:#ffd400;
-
-    border-radius:
-    100% 100% 0 0;
+.outlet-filter select {
+    min-width: 220px;
+    padding: 0 16px;
+    cursor: pointer;
 }
 
-/* SECTION */
-.outlet-page{
-    width:100%;
-    padding:80px 6% 100px;
-
-    background:#ffd400;
+.outlet-filter input:focus,
+.outlet-filter select:focus {
+    border-color: var(--red-primary);
 }
 
-/* TITLE */
-.outlet-title{
-    text-align:center;
-    margin-bottom:60px;
+.outlet-count {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: -20px auto 32px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
 }
 
-.outlet-title h2{
-    font-size:60px;
-    font-weight:900;
-
-    color:#df1111;
+.outlet-empty {
+    display: none;
+    max-width: var(--container-max);
+    margin: 20px auto;
+    padding: 36px 20px;
+    text-align: center;
+    background: var(--bg-card);
+    border-radius: var(--radius-card);
+    color: var(--text-muted);
+    font-size: 17px;
+    font-weight: 600;
 }
 
-/* WRAPPER */
-.outlet-wrapper{
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(320px,1fr));
-
-    gap:35px;
+.outlet-city {
+    margin-bottom: 48px;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 260px;
 }
 
-/* CARD */
-.outlet-card{
-    background:#fff;
-
-    border-radius:25px;
-
-    overflow:hidden;
-
-    transition:0.4s;
-
-    box-shadow:
-    0 12px 30px rgba(0,0,0,0.12);
+.outlet-city:last-child {
+    margin-bottom: 0;
 }
 
-/* HOVER */
-.outlet-card:hover{
-    transform:translateY(-10px);
+.outlet-city h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #003c8f;
+    margin-bottom: 10px;
 }
 
-/* IMAGE */
-.outlet-card img{
-    width:100%;
-    height:260px;
-
-    object-fit:cover;
+.outlet-line {
+    width: 100%;
+    height: 4px;
+    background: #0066cc;
+    border-radius: 4px;
+    margin-bottom: 22px;
 }
 
-/* CONTENT */
-.outlet-content{
-    padding:25px;
+.outlet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 24px;
 }
 
-/* TITLE */
-.outlet-content h3{
-    font-size:28px;
-    color:#111;
-
-    margin-bottom:15px;
+.outlet-grid.full {
+    grid-template-columns: 1fr;
 }
 
-/* DESC */
-.outlet-content p{
-    color:#666;
-    line-height:1.7;
-
-    margin-bottom:20px;
+.outlet-box {
+    background: var(--bg-card);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
 }
 
-/* INFO */
-.outlet-info{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-
-    margin-bottom:25px;
+.outlet-box h4 {
+    font-size: 21px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
 }
 
-.outlet-info span{
-    color:#444;
-    font-size:15px;
+.outlet-box p {
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-size: 16px;
 }
 
-.outlet-info i{
-    color:#df1111;
-    margin-right:8px;
+.outlet-maps-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: var(--red-primary);
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
 }
 
-/* BUTTON */
-.outlet-content a{
-    display:inline-block;
-
-    background:#c53b2d;
-    color:#fff;
-
-    padding:13px 28px;
-
-    border-radius:10px;
-
-    text-decoration:none;
-
-    font-weight:700;
-
-    transition:0.3s;
-}
-
-/* HOVER BUTTON */
-.outlet-content a:hover{
-    background:#111;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .outlet-hero{
-        height:350px;
-    }
-
-    .outlet-hero-content h1{
-        font-size:42px;
-    }
-
-    .outlet-hero-content p{
-        font-size:16px;
-    }
-
-    .wave-outlet{
-        height:80px;
-    }
-
-    .outlet-title h2{
-        font-size:42px;
-    }
-
+.outlet-maps-btn:hover {
+    background: #111;
 }
 
 /* =========================
    PROFILE PAGE
 ========================= */
-
-.profile-hero{
-    width:100%;
-    height:450px;
-
-    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
-    background-size:cover;
-    background-position:center;
-
-    position:relative;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
+.profile-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
 }
 
-/* OVERLAY */
-.profile-overlay{
-    position:absolute;
-    width:100%;
-    height:100%;
-
-    background:rgba(0,0,0,0.7);
-
-    top:0;
-    left:0;
+.profile-box {
+    padding: 32px;
+    color: var(--text-light);
+    line-height: 1.9;
+    font-size: 17px;
 }
 
-/* CONTENT */
-.profile-hero-content{
-    position:relative;
-    z-index:2;
+.profile-box.dark {
+    background: var(--bg-dark);
 }
 
-.profile-hero-content h1{
-    color:#ff1b1b;
-
-    font-size:55px;
-    font-weight:900;
+.profile-box.red {
+    background: var(--red-accent);
 }
 
-/* WAVE */
-.wave-profile{
-    position:absolute;
-    bottom:-1px;
-    left:0;
-
-    width:100%;
-    height:150px;
-
-    background:#ffd400;
-
-    border-radius:
-    100% 100% 0 0;
-}
-
-/* SECTION */
-.profile-section{
-    width:100%;
-    padding:80px 6% 100px;
-
-    background:#ffd400;
-}
-
-/* TITLE */
-.profile-title{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.profile-title h2{
-    font-size:65px;
-    font-weight:900;
-
-    color:#df1111;
-}
-
-/* WRAPPER */
-.profile-wrapper{
-    display:grid;
-
-    grid-template-columns:
-    1fr 1fr;
-
-    gap:30px;
-}
-
-/* BOX */
-.profile-box{
-    padding:35px;
-
-    border-radius:10px;
-
-    color:#fff;
-
-    line-height:2;
-
-    font-size:18px;
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.15);
-}
-
-/* DARK */
-.profile-box.dark{
-    background:#222;
-}
-
-/* RED */
-.profile-box.red{
-    background:#c53b2d;
-}
-
-/* LIST */
-.profile-box ul{
-    padding-left:20px;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .profile-hero{
-        height:350px;
-    }
-
-    .profile-hero-content h1{
-        font-size:35px;
-        text-align:center;
-    }
-
-    .wave-profile{
-        height:80px;
-    }
-
-    .profile-title h2{
-        font-size:45px;
-    }
-
-    .profile-wrapper{
-        grid-template-columns:1fr;
-    }
-
-    .profile-box{
-        font-size:15px;
-        line-height:1.9;
-        padding:25px;
-    }
-
+.profile-box ul {
+    padding-left: 20px;
 }
 
 /* =========================
-   PROMO PAGE
+   PROMO PAGE & MAP
 ========================= */
-
-.promo-hero{
-    width:100%;
-    height:450px;
-
-    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
-    background-size:cover;
-    background-position:center;
-
-    position:relative;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
+.promo-page-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 24px;
+    align-items: start;
 }
 
-/* OVERLAY */
-.promo-overlay{
-    position:absolute;
-    width:100%;
-    height:100%;
-
-    background:rgba(0,0,0,0.7);
-
-    top:0;
-    left:0;
+.promo-card {
+    text-align: center;
 }
 
-/* CONTENT */
-.promo-hero-content{
-    position:relative;
-    z-index:2;
+.promo-card img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition);
 }
 
-.promo-hero-content h1{
-    color:#ff1b1b;
-
-    font-size:55px;
-    font-weight:900;
+.promo-card:hover img {
+    transform: translateY(-4px);
 }
 
-/* WAVE */
-.wave-promo{
-    position:absolute;
-    bottom:-1px;
-    left:0;
-
-    width:100%;
-    height:150px;
-
-    background:#ffd400;
-
-    border-radius:
-    100% 100% 0 0;
+.promo-card a {
+    margin-top: 16px;
 }
 
-/* SECTION */
-.promo-page{
-    width:100%;
-    padding:70px 5% 100px;
-
-    background:#ffd400;
+.map-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-/* TITLE */
-.promo-page-title{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.promo-page-title h2{
-    font-size:65px;
-    font-weight:900;
-
-    color:#df1111;
-}
-
-/* WRAPPER */
-.promo-page-wrapper{
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(250px,1fr));
-
-    gap:25px;
-
-    align-items:start;
-}
-
-/* CARD */
-.promo-card{
-    text-align:center;
-}
-
-/* IMAGE */
-.promo-card img{
-    width:100%;
-    height:320px;
-
-    object-fit:cover;
-
-    border-radius:12px;
-
-    transition:0.4s;
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.15);
-}
-
-/* HOVER */
-.promo-card:hover img{
-    transform:translateY(-10px);
-}
-
-/* BUTTON */
-.promo-card a{
-    display:inline-block;
-
-    margin-top:18px;
-
-    background:#c53b2d;
-    color:#fff;
-
-    padding:13px 28px;
-
-    border-radius:8px;
-
-    text-decoration:none;
-
-    font-size:18px;
-    font-weight:700;
-
-    transition:0.3s;
-}
-
-/* HOVER BUTTON */
-.promo-card a:hover{
-    background:#111;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .promo-hero{
-        height:350px;
-    }
-
-    .promo-hero-content h1{
-        font-size:35px;
-        text-align:center;
-    }
-
-    .wave-promo{
-        height:80px;
-    }
-
-    .promo-page-title h2{
-        font-size:45px;
-    }
-
-    .promo-page-wrapper{
-        grid-template-columns:1fr;
-    }
-
-    .promo-card img{
-        height:auto;
-    }
-
-    .promo-card a{
-        width:100%;
-    }
-
+.map-container img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    object-fit: contain;
 }
 
 /* =========================
    KEMITRAAN PAGE
 ========================= */
-
-.mitra-hero{
-    width:100%;
-    height:450px;
-
-    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
-    background-size:cover;
-    background-position:center;
-
-    position:relative;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
+.mitra-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: center;
 }
 
-/* OVERLAY */
-.mitra-overlay{
-    position:absolute;
-    width:100%;
-    height:100%;
-
-    background:rgba(0,0,0,0.7);
-
-    top:0;
-    left:0;
+.mitra-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
-/* CONTENT */
-.mitra-hero-content{
-    position:relative;
-    z-index:2;
+.mitra-image img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
 }
 
-.mitra-hero-content h1{
-    color:#ff1b1b;
-
-    font-size:55px;
-    font-weight:900;
+.mitra-content {
+    width: 100%;
+    max-width: 900px;
 }
 
-/* WAVE */
-.wave-mitra{
-    position:absolute;
-    bottom:-1px;
-    left:0;
-
-    width:100%;
-    height:150px;
-
-    background:#ffd400;
-
-    border-radius:
-    100% 100% 0 0;
+.mitra-content h3 {
+    font-size: 36px;
+    color: var(--red-primary);
+    margin-bottom: 20px;
 }
 
-/* SECTION */
-.mitra-section{
-    width:100%;
-    padding:80px 6% 100px;
-
-    background:#ffd400;
+.mitra-content p {
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 16px;
+    font-size: 17px;
 }
 
-/* TITLE */
-.mitra-title{
-    text-align:center;
-    margin-bottom:60px;
+.mitra-list {
+    margin-top: 24px;
+    margin-bottom: 18px;
 }
 
-.mitra-title h2{
-    font-size:65px;
-    font-weight:900;
-
-    color:#df1111;
+.mitra-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-dark);
 }
 
-.mitra-wrapper{
-    width:100%;
-
-    display:flex;
-    flex-direction:column;
-
-    gap:40px;
-
-    align-items:center;
+.mitra-item .icon-check {
+    color: var(--red-primary);
 }
 
-/* IMAGE */
-.mitra-image{
-    width:100%;
-    display:flex;
-    justify-content:center;
+.mitra-reason {
+    width: 100%;
+    padding: 0 6% 40px;
+    display: flex;
+    justify-content: center;
+    background: var(--bg-yellow);
 }
 
-.mitra-image img{
-    width:100%;
-    max-width:900px;
-
-    border-radius:25px;
-
-    box-shadow:
-    0 15px 35px rgba(0,0,0,0.15);
+.mitra-reason img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
 }
 
-/* CONTENT */
-.mitra-content{
-    width:100%;
-    max-width:900px;
+/* INFO KEMITRAAN */
+.info-title {
+    text-align: center;
+    margin-bottom: 44px;
 }
 
-/* TITLE */
-.mitra-content h3{
-    font-size:40px;
-    color:#d60000;
-
-    margin-bottom:25px;
+.info-title h2 {
+    display: inline-block;
+    background: var(--red-primary);
+    color: var(--text-light);
+    padding: 15px 50px;
+    border-radius: var(--radius-pill);
+    font-size: 40px;
+    font-weight: 900;
+    box-shadow: var(--shadow-card);
 }
 
-/* TEXT */
-.mitra-content p{
-    color:#555;
-
-    line-height:1.9;
-
-    margin-bottom:20px;
-
-    font-size:17px;
+.info-wrapper {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 44px;
+    align-items: center;
+    background: var(--bg-yellow-soft);
+    padding: 40px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
 }
 
-/* LIST */
-.mitra-list{
-    margin-top:30px;
-    margin-bottom:35px;
+.info-image {
+    text-align: center;
 }
 
-/* ITEM */
-.mitra-item{
-    margin-bottom:15px;
-
-    font-size:17px;
-    font-weight:600;
-
-    color:#333;
+.info-image img {
+    width: 100%;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
 }
 
-/* ICON */
-.mitra-item i{
-    color:#d60000;
-    margin-right:10px;
+.info-image h3 {
+    margin-top: 20px;
+    color: var(--text-light);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.45;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
+.info-image span {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-light);
+    font-size: 16px;
+    font-weight: 600;
+}
 
+.info-content p {
+    color: var(--text-dark);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin-bottom: 18px;
+    overflow-wrap: break-word;
+}
 
-/* RESPONSIVE */
-@media(max-width:768px){
+.info-content h4 {
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    overflow-wrap: break-word;
+}
 
-    .mitra-hero{
-        height:350px;
-    }
+.info-content h4 a {
+    color: inherit;
+    text-decoration: none;
+}
 
-    .mitra-hero-content h1{
-        font-size:35px;
-        text-align:center;
-    }
+.info-content h4 a:hover {
+    color: var(--red-primary);
+    text-decoration: underline;
+}
 
-    .wave-mitra{
-        height:80px;
-    }
+.info-social {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
 
-    .mitra-title h2{
-        font-size:45px;
-    }
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    overflow-wrap: break-word;
+}
 
-    .mitra-wrapper{
-        grid-template-columns:1fr;
-    }
+.social-item:hover {
+    color: var(--red-primary);
+}
 
-    .mitra-content{
-        padding:25px;
-    }
+.social-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--bg-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--red-primary);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
 
-    .mitra-content h3{
-        font-size:30px;
-    }
-
-    .mitra-content p{
-        font-size:15px;
-    }
-
+.info-btn {
+    margin-top: 28px;
 }
 
 /* =========================
    KARIR PAGE
 ========================= */
-
-.karir-hero{
-    width:100%;
-    height:450px;
-
-    background:url('https://media.istockphoto.com/id/2223023918/id/foto/ayam-geprek-dengan-tahu-goreng-dan-sayuran-di-piring-jeruk.jpg?s=612x612&w=0&k=20&c=bUSQrthzA022dNkeao5Igp0czlhAFVMPg7tf7MfipCE=');
-    background-size:cover;
-    background-position:center;
-
-    position:relative;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    overflow:hidden;
+.karir-wrapper {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 36px;
+    align-items: start;
 }
 
-/* OVERLAY */
-.karir-overlay{
-    position:absolute;
-    width:100%;
-    height:100%;
-
-    background:rgba(0,0,0,0.7);
-
-    top:0;
-    left:0;
+.karir-character {
+    display: flex;
+    justify-content: center;
 }
 
-/* CONTENT */
-.karir-hero-content{
-    position:relative;
-    z-index:2;
+.karir-character img {
+    width: 170px;
 }
 
-.karir-hero-content h1{
-    color:#ff1b1b;
-
-    font-size:55px;
-    font-weight:900;
+.karir-box {
+    background: var(--bg-light);
+    overflow: hidden;
 }
 
-/* WAVE */
-.wave-karir{
-    position:absolute;
-    bottom:-1px;
-    left:0;
-
-    width:100%;
-    height:150px;
-
-    background:#ffd400;
-
-    border-radius:
-    100% 100% 0 0;
+.karir-box-header {
+    padding: 24px 28px;
+    background: var(--bg-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: background-color var(--transition);
 }
 
-/* SECTION */
-.karir-section{
-    width:100%;
-    padding:80px 6% 100px;
-
-    background:#ffd400;
+.karir-box-header:hover {
+    background: #f7f7f7;
 }
 
-/* TITLE */
-.karir-title{
-    text-align:center;
-    margin-bottom:60px;
+.karir-box-header h3 {
+    font-size: 25px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
 }
 
-.karir-title h2{
-    font-size:65px;
-    font-weight:900;
-
-    color:#df1111;
+.karir-date {
+    color: #777;
+    font-size: 15px;
 }
 
-/* WRAPPER */
-.karir-wrapper{
-    display:grid;
-
-    grid-template-columns:
-    250px 1fr;
-
-    gap:40px;
-
-    align-items:start;
+.karir-date span {
+    background: #27c46b;
+    color: var(--text-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-left: 10px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-/* CHARACTER */
-.karir-character{
-    display:flex;
-    justify-content:center;
+.karir-caret {
+    color: #777;
+    transition: transform var(--transition);
 }
 
-.karir-character img{
-    width:170px;
+.karir-box-header.collapsed .karir-caret {
+    transform: rotate(180deg);
 }
 
-/* BOX */
-.karir-box{
-    background:#f3f3f3;
-
-    border-radius:12px;
-
-    overflow:hidden;
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.12);
+.karir-body {
+    padding: 32px;
+    max-height: 2400px;
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.4s var(--ease-smooth), opacity 0.3s var(--ease-smooth), padding 0.3s var(--ease-smooth);
 }
 
-/* HEADER */
-.karir-box-header{
-    padding:25px 30px;
-
-    background:#fff;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    border-bottom:
-    1px solid rgba(0,0,0,0.08);
+.karir-body.is-collapsed {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
-/* TITLE */
-.karir-box-header h3{
-    font-size:28px;
-    color:#333;
-
-    margin-bottom:10px;
+.karir-body p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-size: 17px;
 }
 
-/* DATE */
-.karir-date{
-    color:#777;
-    font-size:15px;
+.karir-body h4 {
+    font-size: 21px;
+    color: var(--text-dark);
+    margin: 20px 0 12px;
 }
 
-/* STATUS */
-.karir-date span{
-    background:#27c46b;
-    color:#fff;
-
-    padding:4px 10px;
-
-    border-radius:5px;
-
-    margin-left:10px;
-
-    font-size:12px;
-    font-weight:700;
+.gift {
+    font-weight: 700;
+    margin-bottom: 16px;
 }
 
-/* ICON */
-.karir-box-header i{
-    font-size:28px;
-    color:#777;
+.karir-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
 }
 
-/* BODY */
-.karir-body{
-    padding:35px;
+.karir-item {
+    font-size: 16px;
+    color: var(--text-dark);
+    line-height: 1.7;
 }
 
-/* TEXT */
-.karir-body p{
-    color:#555;
-
-    line-height:2;
-
-    font-size:17px;
+.karir-detail-list {
+    margin: 12px 0 26px;
+    padding-left: 20px;
+    color: var(--text-muted);
+    line-height: 1.9;
 }
 
-/* GIFT */
-.gift{
-    font-weight:700;
-    margin-bottom:20px;
+/* =========================
+   FOOTER (ALL PAGES)
+========================= */
+.footer-agj {
+    width: 100%;
+    background: var(--bg-yellow);
+    padding: 72px 6% 36px;
+    position: relative;
 }
 
-/* LIST */
-.karir-list{
-    display:flex;
-    flex-direction:column;
-    gap:18px;
-
-    margin-bottom:35px;
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 90px;
+    align-items: start;
 }
 
-/* ITEM */
-.karir-item{
-    font-size:16px;
-    color:#444;
-
-    line-height:1.8;
+.footer-logo {
+    display: flex;
+    align-items: flex-start;
 }
 
-/* BUTTON */
-.karir-btn{
-    display:inline-block;
-
-    background:#c53b2d;
-    color:#fff;
-
-    padding:15px 35px;
-
-    border-radius:10px;
-
-    text-decoration:none;
-
-    font-size:18px;
-    font-weight:700;
-
-    transition:0.3s;
+.footer-logo img {
+    width: 210px;
 }
 
-/* HOVER */
-.karir-btn:hover{
-    background:#111;
+.footer-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-/* RESPONSIVE */
-@media(max-width:768px){
+.footer-menu a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 17px;
+    font-weight: 500;
+}
 
-    .karir-hero{
-        height:350px;
+.footer-menu a:hover {
+    color: var(--red-primary);
+    transform: translateX(4px);
+}
+
+.copyright {
+    width: 100%;
+    margin-top: 52px;
+    text-align: center;
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* =========================
+   WHATSAPP FLOAT (ALL PAGES)
+========================= */
+.wa-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 24px;
+    right: 24px;
+    background: #25D366;
+    color: var(--text-light);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    z-index: 9999;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.wa-float:hover {
+    transform: scale(1.06);
+    background: #1ebe5d;
+}
+
+/* =========================
+   RESPONSIVE: TABLET LANDSCAPE (<= 1024px)
+========================= */
+@media (max-width: 1024px) {
+    .header {
+        gap: 24px;
+        padding: 0 4%;
     }
 
-    .karir-hero-content h1{
-        font-size:35px;
-        text-align:center;
+    .logo img {
+        width: 104px;
     }
 
-    .wave-karir{
-        height:80px;
+    .nav {
+        gap: 8px;
     }
 
-    .karir-title h2{
-        font-size:45px;
+    .nav a {
+        padding: 9px 14px;
+        font-size: 13px;
+        letter-spacing: 0.5px;
     }
 
-    .karir-wrapper{
-        grid-template-columns:1fr;
+    .hero {
+        min-height: auto;
+        padding: 130px 5% 80px;
     }
 
-    .karir-character img{
-        width:120px;
+    .hero-content {
+        gap: 36px;
     }
 
-    .karir-box-header{
-        padding:20px;
+    .hero-text h2 {
+        font-size: 48px;
     }
 
-    .karir-box-header h3{
-        font-size:20px;
+    .hero-text h1 {
+        font-size: 36px;
     }
 
-    .karir-body{
-        padding:25px;
+    .menu-hero,
+    .outlet-hero,
+    .profile-hero,
+    .promo-hero,
+    .mitra-hero,
+    .karir-hero {
+        height: 380px;
+        padding: 90px 0 60px;
+    }
+
+    .menu-hero-content h1,
+    .outlet-hero-content h1,
+    .profile-hero-content h1,
+    .promo-hero-content h1,
+    .mitra-hero-content h1,
+    .karir-hero-content h1 {
+        font-size: 44px;
+    }
+
+    .wave-menu,
+    .wave-outlet,
+    .wave-profile,
+    .wave-promo,
+    .wave-mitra,
+    .wave-karir {
+        height: 100px;
+    }
+
+    .favorite-menu,
+    .promo,
+    .menu-page,
+    .outlet-page,
+    .profile-section,
+    .promo-page,
+    .mitra-section,
+    .info-kemitraan,
+    .karir-section,
+    .menu-section,
+    .extra-menu,
+    .drink-menu,
+    .map-section {
+        padding: var(--section-pad-tablet);
+    }
+
+    .promo h2,
+    .menu-title h2,
+    .menu-page-title h2,
+    .outlet-title h2,
+    .profile-title h2,
+    .promo-page-title h2,
+    .mitra-title h2,
+    .karir-title h2,
+    .drink-title h2 {
+        font-size: 46px;
+    }
+
+    .favorite-container,
+    .promo-container,
+    .menu-page-wrapper,
+    .extra-menu-wrapper,
+    .outlet-grid,
+    .promo-page-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .outlet-grid.full {
+        grid-template-columns: 1fr;
+    }
+
+    .favorite-item img,
+    .promo-item img {
+        height: 340px;
+    }
+
+    .menu-item img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .menu-content h3 {
+        font-size: 19px;
+    }
+
+    .menu-price {
+        font-size: 18px;
+    }
+
+    .info-wrapper {
+        grid-template-columns: 1fr;
+        padding: 36px;
+        gap: 32px;
+    }
+
+    .info-image img {
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .footer-container {
+        gap: 48px;
+    }
+}
+
+/* =========================
+   RESPONSIVE: TABLET PORTRAIT (<= 900px)
+========================= */
+@media (max-width: 900px) {
+    .header {
+        justify-content: space-between;
+        height: 78px;
+        padding: 0 5%;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav {
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - 78px);
+        overflow-y: auto;
+        background: var(--bg-yellow);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px 20px 24px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        opacity: 0;
+        transform: translateY(-10px);
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.28s var(--ease-smooth), transform 0.28s var(--ease-smooth), visibility 0.28s;
+    }
+
+    .nav.active {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .nav a {
+        width: 100%;
+        text-align: center;
+        padding: 13px 16px;
+        font-size: 15px;
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 32px;
+    }
+
+    .hero-text {
+        min-width: 100%;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .menu-wrapper,
+    .profile-wrapper,
+    .karir-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .karir-character img {
+        width: 140px;
+    }
+
+    .drink-wrapper {
+        gap: 28px;
+    }
+}
+
+/* =========================
+   RESPONSIVE: MOBILE / HP (<= 768px)
+========================= */
+@media (max-width: 768px) {
+    .header {
+        height: 72px;
+    }
+
+    .logo img {
+        width: 96px;
+    }
+
+    .nav {
+        top: 72px;
+        max-height: calc(100vh - 72px);
+    }
+
+    .menu-hero,
+    .outlet-hero,
+    .profile-hero,
+    .promo-hero,
+    .mitra-hero,
+    .karir-hero {
+        height: 310px;
+        padding: 72px 0 54px;
+    }
+
+    .menu-hero-content h1,
+    .outlet-hero-content h1,
+    .profile-hero-content h1,
+    .promo-hero-content h1,
+    .mitra-hero-content h1,
+    .karir-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .wave-menu,
+    .wave-outlet,
+    .wave-profile,
+    .wave-promo,
+    .wave-mitra,
+    .wave-karir {
+        height: 68px;
+    }
+
+    .favorite-menu,
+    .promo,
+    .menu-page,
+    .outlet-page,
+    .profile-section,
+    .promo-page,
+    .mitra-section,
+    .info-kemitraan,
+    .karir-section,
+    .menu-section,
+    .extra-menu,
+    .drink-menu,
+    .map-section {
+        padding: var(--section-pad-mobile);
+    }
+
+    .promo h2,
+    .menu-title h2,
+    .menu-page-title h2,
+    .outlet-title h2,
+    .profile-title h2,
+    .promo-page-title h2,
+    .mitra-title h2,
+    .karir-title h2,
+    .drink-title h2 {
+        font-size: 34px;
+    }
+
+    .menu-title,
+    .menu-page-title,
+    .outlet-title,
+    .profile-title,
+    .promo-page-title,
+    .mitra-title,
+    .karir-title,
+    .drink-title,
+    .promo h2 {
+        margin-bottom: 30px;
+    }
+
+    .btn,
+    .favorite-item a,
+    .promo-item a,
+    .promo-card a,
+    .karir-btn,
+    .info-btn {
+        width: 100%;
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+
+    .hero {
+        padding: 104px 18px 56px;
+    }
+
+    .hero-text h2 {
+        font-size: 36px;
+    }
+
+    .hero-text h1 {
+        font-size: 27px;
+        line-height: 1.35;
+        margin-bottom: 16px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+        max-width: 100%;
+        margin-bottom: 22px;
+    }
+
+    .favorite-container,
+    .promo-container,
+    .extra-menu-wrapper,
+    .drink-wrapper,
+    .outlet-grid,
+    .promo-page-wrapper {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .menu-page-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .menu-card img {
+        height: 190px;
+    }
+
+    .menu-card-content {
+        padding: 14px;
+    }
+
+    .menu-card-content h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .menu-card-content p {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .menu-card-content span {
+        font-size: 17px;
+    }
+
+    .favorite-item img,
+    .promo-item img,
+    .promo-card img {
+        height: auto;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    /* HOME MENU CARDS: 2-COL GRID (FOTO KIRI, TEKS + HARGA KANAN) */
+    .menu-wrapper,
+    .menu-column {
+        gap: 0;
+    }
+
+    .menu-item {
+        background: var(--bg-white);
+        border-radius: var(--radius-card);
+        padding: 14px;
+        margin-bottom: 14px;
+        display: grid;
+        grid-template-columns: 84px 1fr;
+        column-gap: 14px;
+        row-gap: 4px;
+        align-items: start;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        border: none;
+    }
+
+    .menu-item img {
+        grid-row: 1 / 3;
+        width: 84px;
+        height: 84px;
+        border-radius: 12px;
+    }
+
+    .menu-content {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    .menu-content h3 {
+        font-size: 16px;
+        line-height: 1.35;
+        margin-bottom: 4px;
+    }
+
+    .menu-content p {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .menu-price {
+        grid-column: 2;
+        font-size: 15px;
+        align-self: start;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 6px;
+    }
+
+    .menu-tabs {
+        margin-bottom: 24px;
+        gap: 8px;
+    }
+
+    .menu-tabs a {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .outlet-filter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .outlet-filter select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .outlet-maps-btn {
+        width: 100%;
+        justify-content: center;
+        min-height: 42px;
+    }
+
+    .extra-column h2 {
+        font-size: 24px;
+        margin-bottom: 18px;
+    }
+
+    .extra-item span,
+    .extra-item b,
+    .drink-item span,
+    .drink-item b {
+        font-size: 15px;
+    }
+
+    .extra-item span,
+    .drink-item span {
+        min-width: 0;
+    }
+
+    .outlet-city {
+        margin-bottom: 36px;
+    }
+
+    .outlet-city h3 {
+        font-size: 22px;
+    }
+
+    .outlet-box {
+        padding: 18px;
+    }
+
+    .outlet-box h4 {
+        font-size: 18px;
+    }
+
+    .outlet-box p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .profile-box {
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 24px 20px;
+    }
+
+    .mitra-content h3 {
+        font-size: 26px;
+        margin-bottom: 14px;
+    }
+
+    .mitra-content p,
+    .mitra-item {
+        font-size: 15px;
+    }
+
+    .mitra-reason {
+        padding: 0 18px 28px;
+    }
+
+    .info-title {
+        margin-bottom: 28px;
+    }
+
+    .info-title h2 {
+        font-size: 26px;
+        padding: 12px 30px;
+    }
+
+    .info-wrapper {
+        padding: 24px 20px;
+        gap: 26px;
+    }
+
+    .info-image h3 {
+        font-size: 19px;
+    }
+
+    .info-content p,
+    .info-content h4,
+    .social-item {
+        font-size: 17px;
+    }
+
+    .social-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .karir-character img {
+        width: 115px;
+    }
+
+    .karir-box-header {
+        padding: 18px;
+    }
+
+    .karir-box-header h3 {
+        font-size: 19px;
+        line-height: 1.35;
+    }
+
+    .karir-date {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .karir-date span {
+        margin-left: 0;
+    }
+
+    .karir-body {
+        padding: 20px 18px;
+    }
+
+    .karir-body h4 {
+        font-size: 17px;
     }
 
     .karir-body p,
-    .karir-item{
-        font-size:14px;
+    .karir-item,
+    .karir-detail-list {
+        font-size: 14px;
+        line-height: 1.75;
     }
 
-}
+    .footer-agj {
+        padding: 50px 18px 88px;
+    }
 
-.menu-card a{
-    text-decoration:none;
-    color:inherit;
-    display:block;
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+    }
+
+    .footer-logo {
+        justify-content: center;
+    }
+
+    .footer-logo img {
+        width: 165px;
+    }
+
+    .footer-menu {
+        align-items: center;
+        gap: 14px;
+    }
+
+    .footer-menu a {
+        font-size: 16px;
+        padding: 4px 8px;
+    }
+
+    .copyright {
+        margin-top: 32px;
+        font-size: 14px;
+    }
+
+    .wa-float {
+        width: 54px;
+        height: 54px;
+        bottom: 18px;
+        right: 18px;
+    }
 }
 
 /* =========================
-   EXTRA MENU
+   RESPONSIVE: HP KECIL (<= 480px)
 ========================= */
-
-.extra-menu{
-    width:100%;
-    padding:90px 6%;
-
-    background:#f3f3f3;
-}
-
-/* WRAPPER */
-.extra-menu-wrapper{
-    max-width:1400px;
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(3,1fr);
-
-    gap:70px;
-}
-
-/* COLUMN */
-.extra-column h2{
-    color:#df1111;
-
-    font-size:42px;
-    font-weight:900;
-
-    margin-bottom:50px;
-
-    text-align:center;
-}
-
-/* ITEM */
-.extra-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    gap:20px;
-
-    padding:18px 0;
-
-    border-bottom:
-    1px dotted rgba(0,0,0,0.2);
-}
-
-/* TEXT */
-.extra-item span{
-    font-size:20px;
-    font-weight:600;
-
-    color:#333;
-
-    line-height:1.5;
-}
-
-/* PRICE */
-.extra-item b{
-    color:#333;
-
-    font-size:20px;
-    white-space:nowrap;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .extra-menu{
-        padding:70px 20px;
+@media (max-width: 480px) {
+    .menu-hero,
+    .outlet-hero,
+    .profile-hero,
+    .promo-hero,
+    .mitra-hero,
+    .karir-hero {
+        height: 265px;
+        padding: 72px 0 46px;
     }
 
-    .extra-menu-wrapper{
-        grid-template-columns:1fr;
-        gap:50px;
+    .menu-hero-content h1,
+    .outlet-hero-content h1,
+    .profile-hero-content h1,
+    .promo-hero-content h1,
+    .mitra-hero-content h1,
+    .karir-hero-content h1 {
+        font-size: 26px;
     }
 
-    .extra-column h2{
-        font-size:28px;
-        margin-bottom:30px;
+    .wave-menu,
+    .wave-outlet,
+    .wave-profile,
+    .wave-promo,
+    .wave-mitra,
+    .wave-karir {
+        height: 52px;
     }
 
-    .extra-item span{
-        font-size:16px;
+    .promo h2,
+    .menu-title h2,
+    .menu-page-title h2,
+    .outlet-title h2,
+    .profile-title h2,
+    .promo-page-title h2,
+    .mitra-title h2,
+    .karir-title h2,
+    .drink-title h2 {
+        font-size: 28px;
     }
 
-    .extra-item b{
-        font-size:16px;
+    .hero-text h2 {
+        font-size: 30px;
     }
 
-}
-
-/* =========================
-   DRINK MENU
-========================= */
-
-.drink-menu{
-    width:100%;
-    padding:90px 6%;
-
-    background:#f3f3f3;
-}
-
-/* TITLE */
-.drink-title{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.drink-title h2{
-    color:#df1111;
-
-    font-size:50px;
-    font-weight:900;
-}
-
-/* WRAPPER */
-.drink-wrapper{
-    max-width:1100px;
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:
-    1fr 1fr;
-
-    gap:35px;
-}
-
-/* COLUMN */
-.drink-column{
-    display:flex;
-    flex-direction:column;
-}
-
-/* ITEM */
-.drink-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    gap:20px;
-
-    padding:18px 0;
-
-    border-bottom:
-    1px dotted rgba(0,0,0,0.2);
-}
-
-/* TEXT */
-.drink-item span{
-    font-size:20px;
-    font-weight:600;
-
-    color:#333;
-
-    line-height:1.5;
-}
-
-/* PRICE */
-.drink-item b{
-    font-size:20px;
-    color:#333;
-
-    white-space:nowrap;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .drink-menu{
-        padding:70px 20px;
+    .hero-text h1 {
+        font-size: 24px;
     }
 
-    .drink-title h2{
-        font-size:35px;
+    .menu-page-wrapper {
+        grid-template-columns: 1fr;
     }
 
-    .drink-wrapper{
-        grid-template-columns:1fr;
+    .menu-card img {
+        height: 220px;
     }
 
-    .drink-item span{
-        font-size:16px;
+    .info-title h2 {
+        font-size: 22px;
+        padding: 11px 24px;
     }
 
-    .drink-item b{
-        font-size:16px;
+    .info-wrapper {
+        padding: 20px 16px;
     }
 
-}
-
-/* =========================
-   OUTLET PAGE
-========================= */
-
-.outlet-page{
-    width:100%;
-    padding:80px 6% 100px;
-
-    background:#ffd400;
-}
-
-/* TITLE */
-.outlet-title{
-    text-align:center;
-    margin-bottom:60px;
-}
-
-.outlet-title h2{
-    font-size:60px;
-    font-weight:900;
-
-    color:#df1111;
-}
-
-/* CITY */
-.outlet-city{
-    margin-bottom:60px;
-}
-
-/* CITY TITLE */
-.outlet-city h3{
-    font-size:32px;
-    color:#003c8f;
-
-    margin-bottom:10px;
-}
-
-/* LINE */
-.outlet-line{
-    width:100%;
-    height:4px;
-
-    background:#0066cc;
-
-    margin-bottom:25px;
-}
-
-/* GRID */
-.outlet-grid{
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(300px,1fr));
-
-    gap:25px;
-}
-
-/* FULL */
-.outlet-grid.full{
-    grid-template-columns:1fr;
-}
-
-/* BOX */
-.outlet-box{
-    background:#f5f5f5;
-
-    padding:25px;
-
-    border-radius:18px;
-
-    box-shadow:
-    0 8px 20px rgba(0,0,0,0.12);
-
-    transition:0.3s;
-}
-
-/* HOVER */
-.outlet-box:hover{
-    transform:translateY(-5px);
-}
-
-/* TITLE */
-.outlet-box h4{
-    font-size:24px;
-    color:#444;
-
-    margin-bottom:15px;
-}
-
-/* ADDRESS */
-.outlet-box p{
-    color:#666;
-
-    line-height:1.8;
-
-    font-size:16px;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .outlet-page{
-        padding:70px 20px;
+    .info-content p,
+    .info-content h4,
+    .social-item {
+        font-size: 15px;
     }
 
-    .outlet-title h2{
-        font-size:36px;
-    }
-
-    .outlet-city h3{
-        font-size:24px;
-    }
-
-    .outlet-grid{
-        grid-template-columns:1fr;
-    }
-
-    .outlet-box h4{
-        font-size:20px;
-    }
-
-    .outlet-box p{
-        font-size:14px;
-    }
-
-}
-
-/* =========================
-   MAP SECTION
-========================= */
-
-.map-section{
-    width:100%;
-    padding:80px 5%;
-
-    background:#f3f3f3;
-
-    position:relative;
-
-    overflow:hidden;
-}
-
-/* CONTAINER */
-.map-container{
-    width:100%;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-/* IMAGE */
-.map-container img{
-    width:100%;
-    max-width:1200px;
-
-    object-fit:contain;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .map-section{
-        padding:50px 20px;
-    }
-
-    .map-container img{
-        max-width:100%;
-    }
-
-}
-
-/* =========================
-   ALASAN AGJ
-========================= */
-
-.mitra-reason{
-    width:100%;
-
-    margin-top:60px;
-
-    display:flex;
-    justify-content:center;
-}
-
-/* IMAGE */
-.mitra-reason img{
-    width:100%;
-    max-width:900px;
-
-    border-radius:10px;
-
-    box-shadow:
-    0 10px 30px rgba(0,0,0,0.15);
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .mitra-reason{
-        margin-top:40px;
-    }
-
-    .mitra-reason img{
-        max-width:100%;
-    }
-
-}
-
-/* DETAIL LIST */
-.karir-detail-list{
-    margin-top:15px;
-    margin-bottom:30px;
-
-    padding-left:20px;
-
-    color:#555;
-
-    line-height:2;
-}
-
-/* TITLE KECIL */
-.karir-body h4{
-    font-size:24px;
-
-    color:#222;
-
-    margin-bottom:15px;
-    margin-top:20px;
-}
-
-/* BUTTON */
-.karir-btn{
-    display:inline-block;
-
-    background:#d60000;
-    color:#fff;
-
-    padding:15px 35px;
-
-    border-radius:10px;
-
-    text-decoration:none;
-
-    font-size:17px;
-    font-weight:700;
-
-    transition:0.3s;
-}
-
-/* HOVER */
-.karir-btn:hover{
-    background:#111;
-    transform:translateY(-5px);
-}
-
-/* MOBILE */
-@media(max-width:768px){
-
-    .karir-body h4{
-        font-size:18px;
-    }
-
-    .karir-detail-list{
-        font-size:14px;
-    }
-
-}
-
-/* HEADER CLICK */
-.karir-box-header{
-    cursor:pointer;
-    transition:0.3s;
-}
-
-/* HOVER */
-.karir-box-header:hover{
-    background:#f7f7f7;
-}
-
-/* ICON */
-.karir-box-header i{
-    transition:0.3s;
-}
-
-/* =========================
-   WHATSAPP FLOAT
-========================= */
-
-.wa-float{
-    position:fixed;
-
-    width:65px;
-    height:65px;
-
-    bottom:25px;
-    right:25px;
-
-    background:#25D366;
-    color:#fff;
-
-    border-radius:50%;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    font-size:38px;
-
-    text-decoration:none;
-
-    z-index:9999;
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.25);
-
-    transition:0.3s;
-}
-
-/* HOVER */
-.wa-float:hover{
-    transform:scale(1.1) translateY(-5px);
-
-    background:#1ebe5d;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-
-    .wa-float{
-        width:58px;
-        height:58px;
-
-        font-size:34px;
-
-        bottom:20px;
-        right:20px;
-    }
-
-}
-
-/* =========================
-   SUPER SMOOTH WEBSITE
-========================= */
-
-/* SMOOTH SCROLL */
-html{
-    scroll-behavior:smooth;
-}
-
-/* ANIMATION GLOBAL */
-*{
-    -webkit-tap-highlight-color:transparent;
-}
-
-/* BODY */
-body{
-    animation:fadeBody 0.8s ease;
-}
-
-/* FADE BODY */
-@keyframes fadeBody{
-    from{
-        opacity:0;
-    }
-    to{
-        opacity:1;
+    .social-icon {
+        width: 40px;
+        height: 40px;
     }
 }
 
-/* SECTION ANIMATION */
-section{
-    position:relative;
-    overflow:hidden;
-}
-
-/* FADE UP */
-@keyframes fadeUp{
-
-    from{
-        opacity:0;
-        transform:translateY(40px);
+/* RESPECT REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    to{
-        opacity:1;
-        transform:translateY(0);
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
     }
 
-}
-
-/* BUTTON */
-button,
-a{
-    transition:
-    all 0.35s ease;
-}
-
-/* IMAGE */
-img{
-    transition:
-    transform 0.5s ease,
-    box-shadow 0.5s ease;
-}
-
-/* CARD EFFECT */
-.menu-card,
-.promo-card,
-.outlet-box,
-.outlet-card,
-.profile-box,
-.karir-box,
-.favorite-item img{
-    transition:
-    transform 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-/* HOVER CARD */
-.menu-card:hover,
-.promo-card:hover,
-.outlet-box:hover,
-.outlet-card:hover,
-.profile-box:hover,
-.karir-box:hover{
-    transform:
-    translateY(-10px);
-
-    box-shadow:
-    0 20px 40px rgba(0,0,0,0.15);
-}
-
-/* BUTTON EFFECT */
-.btn:hover,
-.mitra-btn:hover,
-.karir-btn:hover,
-.promo-card a:hover,
-.outlet-content a:hover{
-    transform:
-    translateY(-5px) scale(1.03);
-}
-
-/* NAV EFFECT */
-.nav a{
-    transition:
-    color 0.3s ease,
-    transform 0.3s ease;
-}
-
-/* NAV HOVER */
-.nav a:hover{
-    transform:translateY(-3px);
-}
-
-/* HEADER */
-.header{
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-}
-
-/* HERO TEXT */
-.hero-text h1,
-.hero-text h2,
-.menu-hero-content h1,
-.profile-hero-content h1,
-.promo-hero-content h1,
-.outlet-hero-content h1,
-.karir-hero-content h1{
-    animation:
-    zoomText 1s ease;
-}
-
-/* ZOOM */
-@keyframes zoomText{
-
-    from{
-        opacity:0;
-        transform:scale(0.8);
+    .smooth-in:not(.in-view) {
+        opacity: 1;
+        transform: none;
     }
-
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
-
-}
-
-/* FLOATING IMAGE */
-.hero-image img{
-    animation:
-    floating 4s ease-in-out infinite;
-}
-
-@keyframes floating{
-
-    0%{
-        transform:translateY(0px);
-    }
-
-    50%{
-        transform:translateY(-15px);
-    }
-
-    100%{
-        transform:translateY(0px);
-    }
-
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar{
-    width:10px;
-}
-
-::-webkit-scrollbar-track{
-    background:#f3f3f3;
-}
-
-::-webkit-scrollbar-thumb{
-    background:#d60000;
-    border-radius:20px;
-}
-
-::-webkit-scrollbar-thumb:hover{
-    background:#111;
-}
-
-/* =========================
-   INFO KEMITRAAN
-========================= */
-
-.info-kemitraan{
-    width:100%;
-    padding:90px 6%;
-    background:#ffd400;
-}
-
-/* CONTAINER */
-.info-container{
-    max-width:1200px;
-    margin:auto;
-}
-
-/* TITLE */
-.info-title{
-    text-align:center;
-    margin-bottom:50px;
-}
-
-.info-title h2{
-    display:inline-block;
-
-    background:#df1111;
-    color:#fff;
-
-    padding:18px 60px;
-
-    border-radius:100px;
-
-    font-size:45px;
-    font-weight:900;
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.15);
-}
-
-/* WRAPPER */
-.info-wrapper{
-    display:grid;
-
-    grid-template-columns:
-    400px 1fr;
-
-    gap:50px;
-
-    align-items:center;
-
-    background:#f7d325;
-
-    padding:50px;
-
-    border-radius:30px;
-
-    box-shadow:
-    0 15px 35px rgba(0,0,0,0.12);
-}
-
-/* IMAGE */
-.info-image{
-    text-align:center;
-}
-
-.info-image img{
-    width:100%;
-    border-radius:20px;
-
-    box-shadow:
-    0 10px 25px rgba(0,0,0,0.15);
-}
-
-.info-image h3{
-    margin-top:25px;
-
-    color:#fff;
-
-    font-size:28px;
-    font-weight:800;
-
-    line-height:1.5;
-
-    text-shadow:
-    0 3px 10px rgba(0,0,0,0.2);
-}
-
-.info-image span{
-    display:block;
-
-    margin-top:12px;
-
-    color:#fff;
-
-    font-size:18px;
-    font-weight:600;
-}
-
-/* CONTENT */
-.info-content p{
-    color:#222;
-
-    font-size:28px;
-    font-weight:700;
-
-    line-height:1.7;
-
-    margin-bottom:25px;
-}
-
-.info-content h4{
-    font-size:30px;
-    color:#111;
-
-    margin-bottom:18px;
-}
-
-/* SOCIAL */
-.info-social{
-    margin-top:35px;
-
-    display:flex;
-    flex-direction:column;
-
-    gap:20px;
-}
-
-/* ITEM */
-.social-item{
-    display:flex;
-    align-items:center;
-
-    gap:18px;
-
-    font-size:26px;
-    font-weight:700;
-
-    color:#111;
-}
-
-.social-item i{
-    width:60px;
-    height:60px;
-
-    border-radius:50%;
-
-    background:#fff;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    color:#df1111;
-
-    font-size:28px;
-
-    box-shadow:
-    0 5px 15px rgba(0,0,0,0.12);
-}
-
-/* BUTTON */
-.info-btn{
-    display:inline-block;
-
-    margin-top:40px;
-
-    background:#df1111;
-    color:#fff;
-
-    padding:18px 40px;
-
-    border-radius:12px;
-
-    text-decoration:none;
-
-    font-size:22px;
-    font-weight:800;
-
-    transition:0.4s;
-
-    box-shadow:
-    0 10px 25px rgba(223,17,17,0.3);
-}
-
-/* HOVER */
-.info-btn:hover{
-    transform:translateY(-5px);
-
-    background:#111;
-}
-
-/* RESPONSIVE */
-@media(max-width:991px){
-
-    .info-wrapper{
-        grid-template-columns:1fr;
-    }
-
-}
-
-@media(max-width:768px){
-
-    .info-kemitraan{
-        padding:70px 20px;
-    }
-
-    .info-wrapper{
-        padding:30px;
-        gap:35px;
-    }
-
-    .info-title h2{
-        font-size:30px;
-        padding:15px 35px;
-    }
-
-    .info-image h3{
-        font-size:20px;
-    }
-
-    .info-content p{
-        font-size:18px;
-    }
-
-    .info-content h4{
-        font-size:20px;
-    }
-
-    .social-item{
-        font-size:18px;
-    }
-
-    .social-item i{
-        width:50px;
-        height:50px;
-        font-size:22px;
-    }
-
-    .info-btn{
-        width:100%;
-        text-align:center;
-        font-size:18px;
-    }
-
-}
-
-/* ACTIVE MENU PREMIUM */
-.nav a.active{
-    background:
-    linear-gradient(
-        135deg,
-        #ff1b1b,
-        #c40000
-    );
-
-    color:#fff;
-
-    border-radius:50px;
-
-    transform:translateY(-2px);
-
-    box-shadow:
-    0 10px 25px rgba(214,0,0,0.35);
-
-    position:relative;
-}
-
-/* GLOW */
-.nav a.active::after{
-    content:'';
-
-    position:absolute;
-
-    inset:0;
-
-    border-radius:50px;
-
-    border:
-    1px solid rgba(255,255,255,0.3);
 }
